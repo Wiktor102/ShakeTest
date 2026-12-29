@@ -64,10 +64,13 @@ try {
         vmlab key $vm enter
         Wait { (vmlab exec $vm 'Get-Content C:\Users\Public\typed.txt -ErrorAction SilentlyContinue') -eq 'typed' }
     }
-    Test 'screenshot and click' {
-        [void](vmlab screenshot $vm "$work\before.png")
-        vmlab click $vm 700 600
-        (vmlab exec $vm 'Add-Type -AssemblyName System.Windows.Forms; [Windows.Forms.Cursor]::Position.X') -and (Get-Item "$work\before.png").Length -gt 10000
+    Test 'click hits a point on the screenshot' {
+        $window = Get-Window 'Calculator'
+        $target = "\`"pid\`":$($window.pid),\`"window_id\`":$($window.window_id)"
+        [void](vmlab cua $vm bring_to_front "{$target}")
+        vmlab click $vm ($window.bounds.x + 122) ($window.bounds.y + 344) # The 8
+        [void](vmlab screenshot $vm "$work\clicked.png")
+        (Test-Path "$work\clicked.png") -and (Wait { "$(vmlab cua $vm get_window_state "{$target}")" -match 'Display is 78' })
     }
     Test 'key approves a UAC prompt' {
         vmlab start $vm powershell -Command "Start-Process cmd '/c whoami /groups > C:\uac.txt' -Verb RunAs"
