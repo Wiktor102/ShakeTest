@@ -24,8 +24,8 @@
       <a href="#top" class="brand"><img src="icon.svg" width="46" height="40" alt="">ShakeTest</a>
       <nav aria-label="Main" id="nav">
         <a href="#how">How it works</a>
-        <a href="#commands">Commands</a>
-        <a href="#faq">FAQ</a>
+        <a href="#demo">Example</a>
+        <a href="#faq">Questions</a>
       </nav>
       <a href="#setup" class="button small">Get started <svg class="icon diagonal" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
       <button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
@@ -190,129 +190,114 @@
         </button>
       </div>
     </section>
-    <section id="how" class="steps" aria-label="How it works">
-      <div class="wrap">
-        <article>
-          <svg class="spot" viewBox="0 0 90 84" aria-hidden="true">
-            <g transform="translate(8 15) skewY(4)">
-              <path d="M0 0 17-9H71V37L54 46H0Z" fill="var(--blue)"/>
-              <path d="M0 0 17-9H71L54 0Z"/>
-              <path d="M0 0H54V46H0ZM14 55H41M23 47V55M32 47V55"/>
-              <path d="M5 5h44v32H5Z" fill="var(--blue)"/>
-              <path d="M17 12h20v18H17Z" stroke="none"/>
-              <path d="M27 11v20m-11-10h22" stroke="var(--blue)" stroke-width="2"/>
-              <path d="M39 41h7" stroke-width="2"/>
-            </g>
-          </svg>
-          <div><h2>Start clean</h2><p>Your agent gets a fresh Windows 11 VM running locally on your PC.</p></div>
-        </article>
-        <article>
-          <svg class="spot" viewBox="0 0 90 84" aria-hidden="true">
-            <path d="M8 14h58v46H8zM8 25h58" fill="var(--blue)" stroke="var(--blue)" transform="translate(6 -5)"/>
-            <path d="M8 14h58v46H8zM8 25h58M15 20h.5m5 0h.5m5 0h.5"/>
-            <path d="M17 34h25m-25 7h13" stroke="var(--blue)"/>
-            <path d="M44 37v38l10-10 7 15 9-5-7-15h14Z"/>
-            <path d="M34 34 27 27m18 2v-8M34 44h-9" stroke="var(--red)" transform="translate(4 -1)"/>
-          </svg>
-          <div><h2>Test the app</h2><p>It runs your installer, clicks buttons, and checks what appears on screen.</p></div>
-        </article>
-        <article>
-          <svg class="spot" viewBox="0 0 90 84" aria-hidden="true">
-            <g transform="rotate(10 47 50)">
-              <path d="m22 27 5 47h38l5-47Z" fill="var(--blue)"/>
-              <path d="m22 27 5 47h31l5-47Z"/>
-              <path d="m32 37 2 27m8-27v27m10-27-2 27"/>
-              <g transform="rotate(-22 20 24)">
-                <path d="M16 19h58v9H16ZM34 19v-7h21v7"/>
-              </g>
-            </g>
-            <path d="m11 37-8-2m10-5-5-6m71 11 7-5m-6 14 7 1" stroke="var(--red)"/>
-          </svg>
-          <div><h2>Throw it away</h2><p>Keep the screenshots and logs you need. Delete the VM and all its changes.</p></div>
-        </article>
-      </div>
+    <section id="how" class="how wrap" aria-labelledby="how-title">
+      <h2 id="how-title" class="sr">How it works</h2>
+      <p>Your agent starts a clean Windows&nbsp;11 <span class="keep">PC<svg class="spot" viewBox="0 0 90 84" aria-hidden="true"><g transform="translate(8 15) skewY(4)"><path d="M0 0 17-9H71V37L54 46H0Z" fill="var(--blue)"/><path d="M0 0 17-9H71L54 0Z"/><path d="M0 0H54V46H0ZM14 55H41M23 47V55M32 47V55"/><path d="M5 5h44v32H5Z" fill="var(--blue)"/><path d="M17 12h20v18H17Z" stroke="none"/><path d="M27 11v20m-11-10h22" stroke="var(--blue)" stroke-width="2"/><path d="M39 41h7" stroke-width="2"/></g></svg>,</span> runs your installer, clicks through the <span class="keep">app<svg class="spot" viewBox="0 0 90 84" aria-hidden="true"><path d="M8 14h58v46H8zM8 25h58" fill="var(--blue)" stroke="var(--blue)" transform="translate(6 -5)"/><path d="M8 14h58v46H8zM8 25h58M15 20h.5m5 0h.5m5 0h.5"/><path d="M17 34h25m-25 7h13" stroke="var(--blue)"/><path d="M44 37v38l10-10 7 15 9-5-7-15h14Z"/><path d="M34 34 27 27m18 2v-8M34 44h-9" stroke="var(--red)" transform="translate(4 -1)"/></svg></span> and shows you what broke. Then it throws the PC <span class="keep">away.<svg class="spot" viewBox="0 0 90 84" aria-hidden="true"><g transform="rotate(10 47 50)"><path d="m22 27 5 47h38l5-47Z" fill="var(--blue)"/><path d="m22 27 5 47h31l5-47Z"/><path d="m32 37 2 27m8-27v27m10-27-2 27"/><g transform="rotate(-22 20 24)"><path d="M16 19h58v9H16ZM34 19v-7h21v7"/></g></g><path d="m11 37-8-2m10-5-5-6m71 11 7-5m-6 14 7 1" stroke="var(--red)"/></svg></span></p>
     </section>
 
     <section class="demo" id="demo" aria-labelledby="example">
-      <div class="wrap split">
-        <div>
-          <span class="kicker">Sample test run</span>
-          <h2 id="example">It worked on <br>my machine.</h2>
-          <p>We asked an agent to install Kettle and start a four-minute tea timer. Here&rsquo;s what it saw on a clean Windows desktop.</p>
-          <div class="controls">
-            <button type="button" class="transport" id="previous" aria-label="Previous step"><svg class="icon back" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
-            <button type="button" class="transport" id="playback" aria-label="Play demo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#play"/></svg></button>
-            <button type="button" class="transport" id="next" aria-label="Next step"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
-            <span class="count"></span>
+      <div class="wrap">
+        <h2 id="example">It worked on <br>my machine.</h2>
+        <div class="split">
+          <div class="run">
+            <button type="button" class="button primary" id="playback"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#play"/></svg><span>Play the test</span></button>
+            <ol>
+              <li>
+                <button type="button" class="step"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span class="sr">Passed: </span><span class="name">A clean PC</span></button>
+                <div class="more"><p>The agent creates a new Windows VM. Then it copies in the installer for Kettle, a small tea timer.</p></div>
+              </li>
+              <li>
+                <button type="button" class="step"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span class="sr">Passed: </span><span class="name">Windows asks for permission</span></button>
+                <div class="more"><p>The agent presses Alt+Y to say yes. The keys go to the VM, so your own screen never shows the prompt.</p></div>
+              </li>
+              <li>
+                <button type="button" class="step"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span class="sr">Passed: </span><span class="name">The installer finishes</span></button>
+                <div class="more"><p>The agent clicks Next, then presses Enter through the last pages. Everything looks fine so far.</p></div>
+              </li>
+              <li>
+                <button type="button" class="step"><svg class="mark bad" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg><span class="sr">Failed: </span><span class="name">Kettle won&rsquo;t open</span></button>
+                <div class="more"><p>Kettle is a small tea timer that needs .NET. The PC it was built on already had .NET, so nobody noticed the installer leaves it out.</p></div>
+              </li>
+              <li>
+                <button type="button" class="step"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span class="sr">Passed: </span><span class="name">The fix works</span></button>
+                <div class="more"><p>The agent gets a second clean PC, installs the new version and starts the timer. Now it counts down.</p></div>
+              </li>
+            </ol>
           </div>
-        </div>
-        <div class="slides" aria-label="Kettle installer screenshots">
-          <figure>
-            <div class="screen"><img src="shots/clean.webp" loading="lazy" alt="The Windows 11 desktop with only Edge and the Recycle Bin." width="1440" height="900"></div>
-            <figcaption><strong>A fresh PC.</strong> The agent creates a VM and copies the Kettle installer into it.</figcaption>
-          </figure>
-          <figure>
-            <div class="screen"><img src="shots/uac.webp" loading="lazy" alt="Windows asks for permission to run KettleSetup.exe." width="1440" height="900"></div>
-            <figcaption><strong>Windows asks for permission.</strong> The agent approves the prompt inside the VM with Alt+Y.</figcaption>
-          </figure>
-          <figure>
-            <div class="screen"><img src="shots/install.webp" loading="lazy" alt="Kettle Setup is ready to install." width="1440" height="900"></div>
-            <figcaption><strong>Setup looks fine.</strong> The agent clicks Install and tries to open Kettle.</figcaption>
-          </figure>
-          <figure>
-            <div class="screen"><img src="shots/broken.webp" loading="lazy" alt="Windows reports that Kettle needs the .NET Desktop Runtime." width="1440" height="900"></div>
-            <figcaption><strong>Kettle won&rsquo;t open.</strong> Our PC already had the .NET Desktop Runtime. The installer left it out.</figcaption>
-          </figure>
-          <figure>
-            <div class="screen"><img src="shots/fixed.webp" loading="lazy" alt="Kettle counting down from four minutes in the second VM." width="1440" height="900"></div>
-            <figcaption><strong>The fix works.</strong> On a second clean VM the agent installs the updated build, starts the timer, and sees it count down.</figcaption>
-          </figure>
+          <div class="bench">
+            <div class="shaker">
+              <div class="monitor">
+                <div class="slides">
+                <figure><div class="screen"><img src="shots/clean.webp" loading="lazy" alt="The Windows 11 desktop with only Edge and the Recycle Bin." width="1440" height="900"></div></figure>
+                <figure><div class="screen"><img src="shots/uac.webp" loading="lazy" alt="Windows asks for permission to run KettleSetup.exe." width="1440" height="900"></div></figure>
+                <figure><div class="screen"><img src="shots/install.webp" loading="lazy" alt="Kettle Setup is ready to install, with the agent&rsquo;s blue pointer over the Install button." width="1440" height="900"></div></figure>
+                <figure><div class="screen"><img src="shots/broken.webp" loading="lazy" alt="An error from Kettle.exe: You must install .NET Desktop Runtime to run this application." width="1440" height="900"></div></figure>
+                <figure><div class="screen"><img src="shots/fixed.webp" loading="lazy" alt="Kettle counting down from four minutes in the second VM." width="1440" height="900"></div></figure>
+                </div>
+                <i class="led" aria-hidden="true"></i>
+              </div>
+              <div class="table" aria-hidden="true"></div>
+            </div>
+            <svg class="base" viewBox="0 0 1000 128" aria-hidden="true" fill="var(--paper)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+              <g class="springs"><use href="#spring" x="120" y="0"/><use href="#spring" x="500" y="0"/><use href="#spring" x="880" y="0"/></g>
+              <path d="M40 82H960V122H40Z" fill="var(--blue)"/>
+            </svg>
+            <svg class="debris" viewBox="0 0 1000 750" aria-hidden="true" fill="var(--paper)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+              <use href="#nut" transform="translate(-8 -14) rotate(-20) scale(1.25)"/><use href="#bolt" transform="translate(1010 -22) rotate(24) scale(1.25)"/>
+              <use href="#nut" transform="translate(1036 372) rotate(36) scale(1.1)"/><use href="#bolt" transform="translate(-26 486) rotate(130) scale(1.1)"/>
+              <use href="#bolt" transform="translate(1040 690) rotate(80) scale(1.2)"/>
+            </svg>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="wrap split setup" id="setup" aria-labelledby="setup-title">
-      <div>
-        <span class="kicker">Get started</span>
-        <h2 id="setup-title">Set up once.</h2>
-        <p>You need Windows 10 or 11 with virtualization enabled, 16 GB of RAM and 40 GB of free space.</p>
-        <p>On Windows Pro, setup uses Hyper-V. On Windows Home, <a href="#virtualbox">install VirtualBox first</a>.</p>
-      </div>
-      <div class="instructions">
-        <h3>Open PowerShell in the project folder</h3>
-        <p>Keep the project folder in a permanent location. This command downloads Windows 11 from Microsoft and installs it in a VM.</p>
-        <pre><code>bin\vmlab.cmd setup</code></pre>
-        <p>Allow 30 to 60 minutes for the 7 GB download and setup. If Hyper-V asks for a restart, run setup again afterward.</p>
-        <h3>Ask your coding agent</h3>
-        <p>Setup adds a skill that teaches your agent the <code>vmlab</code> commands. Try this in your app&rsquo;s project.</p>
-        <blockquote>Test my installer in a clean Windows VM. Open the app and save a screenshot of what happens. Remove the VM when you&rsquo;re done.</blockquote>
-      </div>
-    </section>
-    <section class="wrap split commands" id="commands" aria-labelledby="commands-title">
-      <div>
-        <span class="kicker">Commands</span>
-        <h2 id="commands-title">Try it yourself.</h2>
-        <p>Run a test with Notepad in PowerShell. Each command targets a VM called <code>demo</code>.</p>
-      </div>
-      <div>
-        <pre><code>vmlab new demo
+    <section class="setup" id="setup" aria-labelledby="setup-title">
+      <div class="wrap">
+        <h2 id="setup-title">Set up once. <br>Then just ask.</h2>
+        <p class="needs">You need Windows 10 or 11 with virtualization enabled, 16 GB of memory and 40 GB of free disk space. Windows Pro uses Hyper-V. On Windows Home, <a href="#virtualbox">install VirtualBox first</a>.</p>
+        <ol>
+          <li>
+            <h3>Get the project</h3>
+            <p>Keep the folder somewhere permanent.</p>
+            <!-- TODO: replace <this repository> with the public address once there is one -->
+            <pre><code>git clone &lt;this repository&gt;
+cd windows-vm-lab</code></pre>
+          </li>
+          <li>
+            <h3>Run setup</h3>
+            <p>This installs Windows for the VMs and a skill for your coding agent. It downloads 7&nbsp;GB from Microsoft and takes 30 to 60 minutes. If it asks you to restart, do that and run it again.</p>
+            <pre><code>bin\vmlab.cmd setup</code></pre>
+          </li>
+          <li>
+            <h3>Ask your agent</h3>
+            <p>The skill you just installed tells your agent how to create a VM, test an app in it and clean up. So you only have to ask.</p>
+            <blockquote>Test my installer in a clean Windows VM. Open the app and save a screenshot of what happens. Remove the VM when you&rsquo;re done.</blockquote>
+          </li>
+          <li id="commands">
+            <h3>Or do it by hand</h3>
+            <p>This tests Notepad. To watch the VM, run <code>vmlab open demo</code> before you remove it. <code>vmlab help</code> lists every command.</p>
+            <pre><code>vmlab new demo
 vmlab start demo notepad
 vmlab screenshot demo
 vmlab remove demo</code></pre>
-        <p>To watch the desktop while the VM runs, use <code>vmlab open demo</code> before removing it. Run <code>vmlab help</code> for the full command list.</p>
+          </li>
+        </ol>
       </div>
     </section>
-    <section class="wrap split faq" id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">FAQ</h2>
-      <div>
-        <details><summary>Can I keep using my PC during a test?</summary><p>Yes. The VM runs in the background. Your agent can click and type inside it while you use your own mouse, keyboard and clipboard.</p></details>
-        <details id="virtualbox"><summary>How do I set up Windows Home?</summary><p>Install VirtualBox in PowerShell, then follow the <a href="#setup">setup instructions</a>.</p><pre><code>winget install Oracle.VirtualBox --source winget</code></pre></details>
-        <details><summary>How does the agent see my app?</summary><p><a href="https://github.com/trycua/cua">Cua Driver</a> reads the app&rsquo;s controls and clicks them, even when another window covers the app. For Windows permission prompts, the agent can take a screenshot of the whole VM and send keys directly.</p></details>
-        <details><summary>Which Windows license does the VM use?</summary><p>Setup downloads Microsoft&rsquo;s Windows 11 Enterprise evaluation for testing. It expires after 90 days. Run <code>vmlab setup -Rebuild</code> to install a fresh evaluation.</p></details>
-        <details><summary>Can I run untrusted software?</summary><p>Use ShakeTest for software you trust. The VMs have internet access and a known password. They aren&rsquo;t designed to contain malware.</p></details>
+
+    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Fair <br>questions</h2>
+      <div class="answers">
+        <details name="faq" open><summary>Can I keep using my PC during a test?</summary><div><p>Yes. The VM runs in the background. Your agent clicks and types inside it, and your own mouse, keyboard and clipboard stay yours.</p></div></details>
+        <details name="faq"><summary>How does the agent see my app?</summary><div><p><a href="https://github.com/trycua/cua">Cua Driver</a> reads the app&rsquo;s controls and clicks them, even when another window covers the app. For Windows permission prompts, the agent takes a screenshot of the whole VM and sends keys to it.</p></div></details>
+        <details name="faq"><summary>Can I run malware in it?</summary><div><p>No. The VMs have internet access and a known password. They&rsquo;re for testing software you trust.</p></div></details>
+        <details name="faq" id="virtualbox"><summary>What about Windows Home?</summary><div><p>Install VirtualBox, then follow the <a href="#setup">setup</a>. The commands are the same.</p><pre><code>winget install Oracle.VirtualBox --source winget</code></pre></div></details>
+        <details name="faq"><summary>Do I need a Windows license for the VMs?</summary><div><p>They use Microsoft&rsquo;s free Windows 11 Enterprise evaluation, which is only for testing. It expires after 90 days. <code>vmlab setup -Rebuild</code> installs a fresh one.</p></div></details>
       </div>
     </section>
   </main>
+  <svg class="settle" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><defs><path id="settle" d="M0 85L4 86.7L8 91.4L12 97.7L16 103.7L20 107.5L24 107.5L28 102.8L32 93.3L36 79.8L40 64.2L44 49.1L48 36.9L52 30.2L56 30.8L60 39.5L64 57.7L68 78.9L72 100.4L76 119.4L80 133.5L84 141.0L88 141.1L92 133.9L96 120.5L100 102.9L104 83.4L108 64.6L112 48.8L116 38.1L120 33.8L124 36.1L128 44.8L132 58.4L136 75.1L140 92.8L144 109.0L148 121.7L152 129.3L156 131.1L160 126.8L164 117.3L168 103.8L172 88.1L176 72.5L180 58.9L184 48.9L188 43.9L192 44.3L196 49.9L200 60.0L204 73.1L208 87.3L212 101.0L216 112.2L220 119.7L224 122.5L228 120.3L232 113.7L236 103.5L240 91.2L244 78.3L248 66.6L252 57.6L256 52.3L260 51.4L264 54.9L268 62.2L272 72.2L276 83.7L280 95.0L284 104.8L288 111.8L292 115.2L296 114.5L300 110.1L304 102.5L308 92.9L312 82.4L316 72.6L320 64.5L324 59.4L328 57.6L332 59.5L336 64.6L340 72.2L344 81.3L348 90.6L352 99.0L356 105.4L360 109.0L364 109.4L368 106.7L372 101.2L376 93.7L380 85.3L384 77.0L388 70.0L392 65.1L396 62.9L400 63.6L404 67.0L408 72.7L412 79.9L416 87.5L420 94.6L424 100.3L428 103.9L432 105.0L436 103.4L440 99.5L444 93.8L448 87.2L452 80.3L456 74.3L460 69.8L464 67.3L468 67.2L472 69.4L476 73.6L480 79.1L484 85.3L488 91.3L492 96.3L496 99.7L500 101.2L504 100.5L508 97.8L512 93.6L516 88.3L520 82.7L524 77.6L528 73.5L532 71.0L536 70.4L540 71.7L544 74.7L548 78.9L552 83.8L556 88.8L560 93.1L564 96.3L568 98.0L572 97.9L576 96.2L580 93.0L584 88.9L588 84.4L592 80.1L596 76.5L600 74.1L604 73.2L608 73.8L612 75.8L616 79.0L620 82.9L624 87.0L628 90.7L632 93.6L636 95.3L640 95.6L644 94.6L648 92.3L652 89.2L656 85.5L660 81.9L664 78.8L668 76.6L672 75.5L676 75.6L680 77.0L684 79.4L688 82.4L692 85.7L696 88.8L700 91.4L704 93.1L708 93.7L712 93.1L716 91.5L720 89.1L724 86.3L728 83.3L732 80.6L736 78.6L740 77.4L744 77.3L748 78.1L752 79.8L756 82.2L760 84.8L764 87.4L768 89.7L772 91.2L776 92.0L780 91.8L784 90.7L788 88.9L792 86.7L796 84.3L800 82.0L804 80.2L808 79.0L812 78.7L816 79.1L820 80.4L824 82.1L828 84.2L832 86.4L836 88.3L840 89.8L844 90.6L848 90.6L852 90.0L856 88.7L860 86.9L864 85.0L868 83.1L872 81.5L876 80.4L880 79.9L884 80.1L888 80.9L892 82.2L896 83.9L900 85.7L904 87.3L908 88.6L912 89.4L916 89.6L920 89.2L924 88.3L928 87.0L932 85.4L936 83.9L940 82.5L944 81.4L948 80.9L952 80.9L956 81.4L960 82.4L964 83.7L968 85.1L972 86.5L976 87.7L980 88.4L984 88.7L988 88.6L992 87.9L996 86.9L1000 85.7L1004 84.4L1008 83.2L1012 82.3L1016 81.8L1020 81.6L1024 82.0L1028 82.7L1032 83.6L1036 84.8L1040 85.9L1044 86.9L1048 87.6L1052 88.0L1056 88.0L1060 87.5L1064 86.8L1068 85.9L1072 84.8L1076 83.8L1080 83.0L1084 82.5L1088 82.3L1092 82.4L1096 82.9L1100 83.7L1104 84.6L1108 85.5L1112 86.4L1116 87.0L1120 87.4L1124 87.4L1128 87.2L1132 86.7L1136 85.9L1140 85.1L1144 84.3L1148 83.5L1152 83.0L1156 82.8L1160 82.8L1164 83.2L1168 83.7L1172 84.4L1176 85.2L1180 85.9L1184 86.5L1188 86.9L1192 87.0L1196 86.9L1200 86.5L1204 85.9L1208 85.3L1212 84.6L1216 84.0L1220 83.5L1224 83.2L1228 83.2L1232 83.4L1236 83.8L1240 84.4L1244 85.0L1248 85.6L1252 86.1L1256 86.5L1260 86.6L1264 86.6L1268 86.3L1272 85.9L1276 85.4L1280 84.8L1284 84.3L1288 83.9L1292 83.6L1296 83.5L1300 83.7L1304 83.9L1308 84.4L1312 84.9L1316 85.3L1320 85.8L1324 86.1L1328 86.3L1332 86.3L1336 86.1L1340 85.8L1344 85.4L1348 85.0L1352 84.5L1356 84.2L1360 83.9L1364 83.8L1368 83.9L1372 84.1L1376 84.4L1380 84.8L1384 85.2L1388 85.5L1392 85.8L1396 86.0L1400 86.1L1404 86.0L1408 85.7L1412 85.4L1416 85.1L1420 84.7L1424 84.4L1428 84.2L1432 84.1L1436 84.1L1440 84.2"/></defs><use href="#settle" stroke="#ff5148"/><use href="#settle" stroke="#3041f5" x="7" y="-5"/></svg>
   <footer>
     <div class="wrap bar">
       <a href="#top" class="brand"><img src="icon.svg" width="46" height="40" alt="">ShakeTest</a>

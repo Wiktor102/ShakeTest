@@ -19,15 +19,14 @@ function navigation() {
       menu.focus();
     }
   });
+  // A closed answer can't be scrolled to, so open the one a link points at.
+  const reveal = () => { if (location.hash === '#virtualbox') $('#virtualbox').open = true; };
+  addEventListener('hashchange', reveal);
+  $('a[href="#virtualbox"]').addEventListener('click', () => { $('#virtualbox').open = true; });
+  reveal();
   header.addEventListener('focusout', event => {
     if (event.relatedTarget && !header.contains(event.relatedTarget)) toggle(false);
   });
-  function revealAnswer() {
-    if (location.hash === '#virtualbox') $('#virtualbox').open = true;
-  }
-  window.addEventListener('hashchange', revealAnswer);
-  $('a[href="#virtualbox"]').addEventListener('click', () => { $('#virtualbox').open = true; });
-  revealAnswer();
 }
 
 function testBench() {
@@ -76,49 +75,79 @@ function testBench() {
   }
 }
 
+// The bench rattles when the app fails.
 function demo() {
-  const slides = [...document.querySelectorAll('.slides figure')];
+  const bench = $('.bench');
+  const slides = $('.slides');
+  const figures = [...slides.children];
+  const steps = [...document.querySelectorAll('.run li')];
   const play = $('#playback');
-  let current = 0;
-  let timer;
-  function show(index) {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => { slide.hidden = i !== current; });
-    $('.count').textContent = '0' + (current + 1) + ' / 0' + slides.length;
+  const failure = 3;
+  let current, timer, stop;
+  function shake() {
+    clearTimeout(stop);
+    bench.classList.remove('shaking');
+    bench.offsetWidth; // restarts the animation
+    bench.classList.add('shaking');
+    stop = setTimeout(() => bench.classList.remove('shaking'), 840);
+  }
+  // Reserve room for the longest description.
+  const list = $('.run ol');
+  const texts = [...list.querySelectorAll('.more p')];
+  const measure = () => {
+    list.style.setProperty('--tall', Math.max(...texts.map(p => p.offsetHeight)) + 'px');
+    list.style.setProperty('--rows', steps.reduce((sum, item) => sum + item.firstElementChild.offsetHeight, 2) + 'px');
+  };
+  measure();
+  const sizes = new ResizeObserver(measure);
+  texts.forEach(p => sizes.observe(p));
+  function show(step) {
+    current = step;
+    slides.dataset.step = step;
+    figures.forEach((figure, i) => figure.classList.toggle('on', i === step));
+    steps.forEach((item, i) => {
+      item.classList.toggle('on', i === step);
+      item.firstElementChild.setAttribute('aria-expanded', i === step);
+    });
+    bench.classList.toggle('fails', step === failure);
   }
   function pause() {
     clearInterval(timer);
     timer = null;
-    play.setAttribute('aria-label', 'Play demo');
-    play.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#play"/></svg>';
-    $('.slides').setAttribute('aria-live', 'polite');
+    play.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#play"/></svg><span>Play the test</span>';
   }
   function start() {
     pause();
-    if (current === slides.length - 1) show(0);
-    $('.slides').setAttribute('aria-live', 'off');
-    play.setAttribute('aria-label', 'Pause demo');
-    play.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>';
+    play.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg><span>Pause</span>';
+    show(0);
     timer = setInterval(() => {
       show(current + 1);
-      if (current === slides.length - 1) pause();
-    }, 4700);
+      if (current === failure) shake();
+      if (current === figures.length - 1) pause();
+    }, 4200);
   }
-  $('#watch').addEventListener('click', () => {
-    show(0);
-    start();
-  });
   play.addEventListener('click', () => timer ? pause() : start());
-  $('#previous').addEventListener('click', () => { pause(); show(current - 1); });
-  $('#next').addEventListener('click', () => { pause(); show(current + 1); });
+  $('#watch').addEventListener('click', start);
+  steps.forEach((item, i) => item.firstElementChild.addEventListener('click', () => {
+    pause();
+    show(i);
+    if (i === failure) shake();
+  }));
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
-  show(0);
+  // Open on the failure, and rattle the first time it comes into view.
+  show(failure);
   pause();
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    if (current === failure) shake();
+  }, { threshold: .6 }).observe($('.monitor'));
 }
 
 function copyButtons() {
   document.querySelectorAll('pre, blockquote').forEach(block => {
     const value = block.textContent;
+    if (value.includes('<')) return; // still has a blank to fill in
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy';
@@ -152,5 +181,28 @@ function copyButtons() {
 navigation();
 testBench();
 demo();
+questions();
 copyButtons();
 document.body.classList.add('interactive');
+
+// Keep room for the longest answer, so opening one doesn't push the page down.
+function questions() {
+  const box = $('.answers');
+  const all = [...box.children];
+  let width;
+  function measure() {
+    if (box.offsetWidth === width) return;
+    width = box.offsetWidth;
+    const open = all.map(item => item.open);
+    box.classList.add('measuring');
+    all.forEach(item => { item.removeAttribute('name'); item.open = true; });
+    const tallest = Math.max(...all.map(item => item.lastElementChild.offsetHeight));
+    const titles = all.reduce((sum, item) => sum + item.firstElementChild.offsetHeight, 2);
+    all.forEach((item, i) => { item.open = open[i]; item.setAttribute('name', 'faq'); });
+    box.style.height = titles + tallest + 'px';
+    box.offsetWidth; // applies the change before transitions come back
+    box.classList.remove('measuring');
+  }
+  new ResizeObserver(measure).observe(box);
+  document.fonts.ready.then(() => { width = 0; measure(); });
+}
