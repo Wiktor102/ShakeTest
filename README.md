@@ -7,6 +7,8 @@ Real, disposable Windows 11 VMs for AI agents. An agent gets a clean PC, install
 - **Sees and clicks.** [Cua Driver](https://github.com/trycua/cua) reads and controls app windows. Screenshots, clicks and keys sent through the VM itself also reach UAC prompts and the sign-in screen.
 - **Never on your desktop.** VMs run in the background and don't touch your mouse, keyboard or clipboard.
 
+> **Hyper-V is not finished yet:** installing Windows on it has not succeeded so far. Until it does, use VirtualBox on Windows Pro too: `bin\vmlab.cmd setup -Backend virtualbox`.
+
 ## Getting started
 
 You need Windows 10 or 11 with virtualization enabled, 16 GB of memory and 40 GB of free disk space. On Windows Home, first run `winget install Oracle.VirtualBox --source winget`.
