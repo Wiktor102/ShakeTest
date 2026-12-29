@@ -36,6 +36,11 @@ try {
     Test 'exec runs a file' { (vmlab exec $vm -File "$work\script.ps1") -eq 'from a file' -and $LASTEXITCODE -eq 3 }
 
     Test 'copy a folder in' { vmlab copy "$work\folder" "${vm}:C:\test\folder"; (vmlab exec $vm 'Get-Content C:\test\folder\a.txt') -eq 'hello' }
+    Test 'copy a file into C:\ and a new folder' {
+        vmlab copy "$work\folder\a.txt" "${vm}:C:\root.txt"
+        vmlab copy "$work\folder\a.txt" "${vm}:C:\new\"
+        (vmlab exec $vm 'Get-Content C:\root.txt, C:\new\a.txt') -join '|' -eq 'hello|hello'
+    }
     Test 'copy a file out' { vmlab copy "${vm}:C:\test\folder\a.txt" "$work\back.txt"; (Get-Content "$work\back.txt") -eq 'hello' }
 
     Test 'start opens a window as a normal user' {

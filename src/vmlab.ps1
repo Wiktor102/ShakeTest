@@ -251,7 +251,7 @@ function Copy-LabItem([string]$From, [string]$To) {
     try {
         if ($toGuest) {
             $From = (Resolve-Path -LiteralPath $From).ProviderPath
-            Invoke-Command -Session $session -ArgumentList $guestPath { param($Path) [void](New-Item -ItemType Directory (Split-Path $Path) -Force) }
+            Invoke-Command -Session $session -ArgumentList $guestPath { param($Path) [void][IO.Directory]::CreateDirectory(($Path -replace '[^\\/]+$')) } # Works for C:\app.exe and C:\test\ too.
             Copy-Item -LiteralPath $From -Destination $guestPath -ToSession $session -Recurse -Force
         } else {
             Copy-Item -LiteralPath $guestPath -Destination (Resolve-OutFile $To) -FromSession $session -Recurse -Force
