@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 640"><style>.f1{fill:#aacdbe}.f2{fill:#9bc2b2}.s1{fill:none;stroke:#aacdbe;stroke-width:5}</style><path class="s1" d="M24 130V640M52 130V640M24 140l28 40-28 40 28 40-28 40 28 40-28 40 28 40-28 40 28 40-28 40 28 40-28 40 28 40M52 250h36M52 420h36"/>
+      <path class="f1" d="M120 40C146 84 154 134 154 184V500H86V184C86 134 94 84 120 40z"/>
+      <path class="f2" d="M120 40C146 84 154 134 154 184V500H132V184C132 134 130 84 120 40zM86 190h68v7H86zM86 336h68v7H86zM86 470h68v7H86zM86 410L60 500v26h26zM154 410l26 90v26h-26z"/>
+      <path class="f2" d="M106 500h28l12 40H94zM56 526h22v114H56zM162 526h22v114h-22z"/></svg>

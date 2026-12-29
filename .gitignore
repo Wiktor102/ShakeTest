@@ -1,0 +1,7 @@
+# Local files that never belong in the project
+/legacy/
+*.iso
+*.vdi
+*.vhdx
+*.png
+*.log

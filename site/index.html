@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testburn: test Windows apps on a PC you can throw away</title>
+<meta name="description" content="Testburn gives AI coding agents real, disposable Windows 11 VMs. The agent installs your app, looks at the screen, clicks through it and deletes the PC.">
+<meta name="theme-color" content="#bfdccf">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top">
+  <a class="mark" href="#" aria-label="Testburn"><span aria-hidden="true"><i>T</i><i>e</i><i>s</i><i>t</i><i>b</i><i>u</i><i>r</i><i>n</i></span></a>
+  <nav aria-label="Page">
+    <a href="#reads">What it sees</a>
+    <a href="#commands">Commands</a>
+    <a href="#setup">Set it up</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <h1 aria-label="Test Windows apps on a PC you can throw away"><span aria-hidden="true">Test Windows apps on <br>a PC <span class="keep">you can</span> <span class="ramp"><i>t</i><i>h</i><i>r</i><i>o</i><i>w</i> <i>a</i><i>w</i><i>a</i><i>y</i></span></span></h1>
+  <div class="lede">
+    <p>Testburn gives AI coding agents real Windows 11 virtual machines. The agent installs your app in one, looks at the screen, clicks and types, then deletes the whole PC.</p>
+    <a class="slab" href="#setup">Set it up</a>
+  </div>
+</section>
+
+<section class="run" aria-label="One test, from a clean PC to a deleted one">
+  <div class="rig">
+    <svg class="scene l" viewBox="0 0 200 640" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <path class="s1" d="M24 130V640M52 130V640M24 140l28 40-28 40 28 40-28 40 28 40-28 40 28 40-28 40 28 40-28 40 28 40-28 40 28 40M52 250h36M52 420h36"/>
+      <path class="f1" d="M120 40C146 84 154 134 154 184V500H86V184C86 134 94 84 120 40z"/>
+      <path class="f2" d="M120 40C146 84 154 134 154 184V500H132V184C132 134 130 84 120 40zM86 190h68v7H86zM86 336h68v7H86zM86 470h68v7H86zM86 410L60 500v26h26zM154 410l26 90v26h-26z"/>
+      <path class="f2" d="M106 500h28l12 40H94zM56 526h22v114H56zM162 526h22v114h-22z"/>
+      <g class="lit">
+        <g fill="#fff"><circle class="puff" cx="40" cy="622" r="34"/><circle class="puff" cx="196" cy="618" r="40"/><circle class="puff" cx="4" cy="634" r="26"/><circle class="puff" cx="152" cy="632" r="24"/><circle class="puff" cx="86" cy="634" r="22"/></g>
+        <g class="flame"><path fill="#ff5a1f" d="M96 540h48c10 40 4 74-24 100-28-26-34-60-24-100z"/><path fill="#ffd34d" d="M106 540h28c6 28 2 50-14 70-16-20-20-42-14-70z"/></g>
+      </g>
+    </svg>
+    <svg class="scene r" viewBox="0 0 200 640" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <path class="s1" d="M160 210V640M146 300h28M150 250h20M62 540V640M118 540V640M62 560l56 60M118 560l-56 60M90 440V396h70"/>
+      <circle class="f1" cx="90" cy="492" r="54"/><path class="f2" d="M90 438a54 54 0 0 1 0 108 84 84 0 0 0 0-108z"/><path class="f2" d="M36 489h108v7H36z"/>
+    </svg>
+    <div class="beam" aria-hidden="true"></div>
+    <div class="truss l" aria-hidden="true"></div>
+    <div class="truss r" aria-hidden="true"></div>
+    <div class="bay">
+      <p class="empty" aria-hidden="true"><b>vmlab status</b>VMs: none</p>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <div class="clamp l" aria-hidden="true"></div>
+    <div class="clamp r" aria-hidden="true"></div>
+
+    <ol class="steps">
+      <li>
+        <figure><img src="shots/clean.webp" width="1440" height="900" alt="A clean Windows 11 desktop with only the Recycle Bin and Microsoft Edge on it"></figure>
+        <div class="cap">
+          <h2>Start with a clean PC</h2>
+          <p>It's Windows 11 with nothing of yours on it. None of the runtimes, settings and leftovers your own PC has collected over the years.</p>
+          <pre><code>vmlab new demo</code></pre>
+        </div>
+      </li>
+      <li>
+        <figure><img src="shots/uac.webp" width="1440" height="900" fetchpriority="high" alt="User Account Control asks whether KettleSetup.exe, from an unknown publisher, may make changes to the device"></figure>
+        <div class="cap">
+          <h2>Run your installer</h2>
+          <p>Windows asks for permission and the agent answers. Its keys go through the VM itself, so they work in UAC prompts and on the sign-in screen too.</p>
+          <pre><code>vmlab copy KettleSetup.exe demo:C:\test\KettleSetup.exe
+vmlab start demo C:\test\KettleSetup.exe
+vmlab key demo alt+y</code></pre>
+        </div>
+      </li>
+      <li>
+        <figure><img src="shots/install.webp" width="1440" height="900" alt="The Kettle installer on its Ready to Install page, with the agent's blue pointer on the Install button"></figure>
+        <div class="cap">
+          <h2>Click through it</h2>
+          <p>The agent reads the buttons in the window and picks one. That blue pointer is the agent's.</p>
+          <pre><code>vmlab cua demo list_windows
+vmlab cua demo click '{"pid":4056,<wbr>"window_id":393802,<wbr>"element_token":"s00000001:0"}'</code></pre>
+        </div>
+      </li>
+      <li>
+        <figure><img src="shots/broken.webp" width="1440" height="900" alt="An error from Kettle.exe: You must install .NET Desktop Runtime to run this application"></figure>
+        <div class="cap">
+          <h2>There's the bug</h2>
+          <p>The app needs .NET and its installer never checked. The PC you built it on has .NET, so you'd have heard about this from a customer.</p>
+          <pre><code>vmlab screenshot demo</code></pre>
+        </div>
+      </li>
+      <li>
+        <div class="cap">
+          <h2>Throw the PC away</h2>
+          <p>The VM is deleted, along with everything the installer did to it. You have nothing to uninstall.</p>
+          <pre><code>vmlab remove demo</code></pre>
+        </div>
+      </li>
+      <li>
+        <figure class="drop"><img src="shots/fixed.webp" width="1440" height="900" alt="The Kettle tea timer running in a new VM, counting down from four minutes, with the agent's pointer on its Stop button"></figure>
+        <div class="cap">
+          <h2>Fix it and try a new one</h2>
+          <p>This build brings its own .NET. The agent makes another clean VM, installs it, presses Start, and the timer runs.</p>
+          <pre><code>vmlab new demo
+vmlab exec demo "Start-Process C:\test\KettleSetup.exe /VERYSILENT -Wait"
+vmlab start demo "C:\Program Files\Kettle\Kettle.exe"</code></pre>
+        </div>
+      </li>
+    </ol>
+    <div class="jump" role="group" aria-label="Jump to a step" hidden>
+      <button type="button">New PC</button><button type="button">Installer</button><button type="button">Clicks</button><button type="button">Bug</button><button type="button">Delete</button><button type="button">Again</button>
+    </div>
+  </div>
+</section>
+
+<p class="note">Those are real screenshots, taken with vmlab. Kettle is a small tea timer written for this page. Its missing .NET is real too.</p>
+
+<section class="reads" id="reads">
+  <div class="text">
+    <h2>It reads the window instead of guessing</h2>
+    <p><a href="https://github.com/trycua/cua">Cua Driver</a> runs inside the VM and lists every button and label in an app. The agent clicks a row from that list, even if another window is on top. Pick a row to see it in the window.</p>
+  </div>
+  <div class="xray">
+    <div class="win"><img src="shots/window.webp" width="604" height="461" loading="lazy" alt="Kettle's window: five drinks with their brewing times on the left, a 4:00 timer and a Start button on the right"><b class="box" aria-hidden="true"></b></div>
+    <div class="tree">
+      <p><code>vmlab cua demo get_window_state '{"pid":6236,"window_id":393886}'</code></p>
+      <ul>
+        <li><button type="button" data-b="467 0 46 30">[2] Button "Minimize"</button></li>
+        <li><button type="button" data-b="513 0 46 30">[3] Button "Maximize" <s>enabled=false</s></button></li>
+        <li><button type="button" data-b="559 0 45 30">[4] Button "Close"</button></li>
+        <li><button type="button" data-b="16 84 218 42">[5] RadioButton "Green tea"</button></li>
+        <li><button type="button" data-b="16 132 218 42">[6] RadioButton "Black tea" <s>selected=true</s></button></li>
+        <li><button type="button" data-b="16 180 218 42">[7] RadioButton "Rooibos"</button></li>
+        <li><button type="button" data-b="16 228 218 42">[8] RadioButton "Peppermint"</button></li>
+        <li><button type="button" data-b="16 276 218 42">[9] RadioButton "Instant noodles"</button></li>
+        <li><button type="button" data-b="334 172 184 88">Text "4:00" <s>id=Clock</s></button></li>
+        <li><button type="button" data-b="286 292 282 46">[10] Button "Start" <s>id=Go</s></button></li>
+      </ul>
+    </div>
+  </div>
+  <p class="else">Some things can't be read that way, like a UAC prompt or the sign-in screen. For those the agent takes a picture of the whole screen and clicks a point on it.</p>
+</section>
+
+<section class="yours">
+  <h2>Meanwhile, your mouse doesn't move</h2>
+  <div>
+    <p>VMs run in the background. They don't touch your mouse, keyboard or clipboard, so you can keep working while an agent clicks around in one.</p>
+    <p>Want to watch? <code>vmlab open demo</code> shows you the VM in a window.</p>
+  </div>
+</section>
+
+<section class="commands" id="commands">
+  <div class="text">
+    <h2>One command, for you or your agent</h2>
+    <p>It's called <code>vmlab</code>. Setup also installs a skill that teaches coding agents to use it, so you can just say "Test the installer in a Windows VM."</p>
+  </div>
+  <table>
+    <caption class="sr">The commands you need most</caption>
+    <tbody>
+      <tr><th scope="row"><code>vmlab new myvm</code></th><td>Creates a clean VM</td></tr>
+      <tr><th scope="row"><code>vmlab copy app.exe myvm:C:\test\app.exe</code></th><td>Copies files in, or out</td></tr>
+      <tr><th scope="row"><code>vmlab start myvm C:\test\app.exe</code></th><td>Opens a program on the VM's desktop, as a normal user</td></tr>
+      <tr><th scope="row"><code>vmlab exec myvm "Get-ChildItem C:\test"</code></th><td>Runs PowerShell as administrator, off screen</td></tr>
+      <tr><th scope="row"><code>vmlab screenshot myvm</code></th><td>Saves what is on the screen</td></tr>
+      <tr><th scope="row"><code>vmlab click myvm 720 450</code></th><td>Clicks a point on the screenshot</td></tr>
+      <tr><th scope="row"><code>vmlab key myvm alt+y</code></th><td>Presses keys, also in UAC prompts</td></tr>
+      <tr><th scope="row"><code>vmlab remove myvm</code></th><td>Deletes the VM</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="setup" id="setup">
+  <h2>Set it up once</h2>
+  <div class="cols">
+    <ol>
+      <li>
+        <h3>Get the code</h3>
+        <p>Keep it somewhere permanent.</p>
+        <!-- TODO: replace <this repository> with the public address once there is one -->
+        <pre><code>git clone &lt;this repository&gt;
+cd windows-vm-lab</code></pre>
+      </li>
+      <li>
+        <h3>Install Windows</h3>
+        <p>This downloads 7 GB from Microsoft and takes 30 to 60 minutes. You do it once, and new VMs start from that copy.</p>
+        <pre><code>bin\vmlab.cmd setup</code></pre>
+      </li>
+      <li>
+        <h3>Try it</h3>
+        <p>Notepad is a fine first patient.</p>
+        <pre><code>vmlab new demo
+vmlab start demo notepad
+vmlab screenshot demo
+vmlab remove demo</code></pre>
+      </li>
+    </ol>
+    <aside>
+      <h3>You need</h3>
+      <p>Windows 10 or 11 with virtualization turned on, 16 GB of memory and 40 GB of free disk space.</p>
+      <p>Windows Pro uses Hyper-V, and you approve one administrator prompt. Windows Home uses VirtualBox, which you install first:</p>
+      <pre><code>winget install Oracle.VirtualBox <span class="keep">--source winget</span></code></pre>
+      <h3>Before you rely on it</h3>
+      <p>Don't run malware in it. The VMs have internet access and a known password.</p>
+      <p>Windows is Microsoft's free Enterprise evaluation, for testing only. It expires after 90 days, and <code>vmlab setup -Rebuild</code> installs a fresh one.</p>
+      <p>To get rid of all of it, run <code>vmlab uninstall</code>.</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fired">
+    <p class="why">Engineers bolt a rocket engine to the ground and run it at full power, because the ground is a good place to find out what's wrong with it. That's a test burn. Your installer gets a VM.</p>
+    <svg class="engine" viewBox="0 0 640 250" aria-hidden="true">
+      <path fill="#123c3c" d="M0 226h640v24H0zM20 30h34v196H20zM54 60l70 40v14L54 76zM54 196l70-40v-14L54 180z"/>
+      <path fill="#1f5453" d="M118 84h92v88h-92zM210 100h44v56h-44z"/><path fill="#2f7371" d="M118 84h92v14h-92zM134 58h58v26h-58z"/>
+      <path fill="#2f7371" d="M254 108C290 102 330 84 366 54V202C330 172 290 154 254 148z"/><path fill="#1f5453" d="M254 134c40 8 80 28 112 52v16C330 172 290 154 254 148zM300 91l8-4v82l-8-4zM340 73l8-6v122l-8-6z"/>
+      <path fill="#1f5453" d="M150 172h24v54h-24zM330 190h16v36h-16z"/>
+      <g class="flame" style="--o:0 50%"><path fill="#ff5a1f" d="M366 66C470 52 560 74 660 100V156C560 182 470 204 366 190z"/><path fill="#ffd34d" d="M366 88C460 84 520 104 580 128 520 152 460 172 366 168z"/><path fill="#fff6dc" d="M366 106c60 0 96 10 130 22-34 12-70 22-130 22z"/></g>
+    </svg>
+  </div>
+  <p class="big" aria-hidden="true"><i>T</i><i>e</i><i>s</i><i>t</i><i>b</i><i>u</i><i>r</i><i>n</i></p>
+  <p class="small">Free under the MIT license. Windows is a trademark of Microsoft, which has nothing to do with this project.</p>
+</footer>
+</body>
+</html>

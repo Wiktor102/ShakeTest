@@ -1,0 +1,4 @@
+#!/bin/sh
+# For Git Bash. Keeps arguments like /quiet and C:\path unchanged.
+export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'
+exec powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$(dirname "$0")/../src/vmlab.ps1")" "$@"
