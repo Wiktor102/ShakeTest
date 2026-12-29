@@ -19,14 +19,17 @@ function navigation() {
       menu.focus();
     }
   });
+  header.addEventListener('focusout', event => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) toggle(false);
+  });
+}
+
+function revealAnswer() {
   // A closed answer can't be scrolled to, so open the one a link points at.
   const reveal = () => { if (location.hash === '#virtualbox') $('#virtualbox').open = true; };
   addEventListener('hashchange', reveal);
   $('a[href="#virtualbox"]').addEventListener('click', () => { $('#virtualbox').open = true; });
   reveal();
-  header.addEventListener('focusout', event => {
-    if (event.relatedTarget && !header.contains(event.relatedTarget)) toggle(false);
-  });
 }
 
 function testBench() {
@@ -146,8 +149,8 @@ function demo() {
 
 function copyButtons() {
   document.querySelectorAll('pre, blockquote').forEach(block => {
-    const value = block.textContent;
-    if (value.includes('<')) return; // still has a blank to fill in
+    // A select gives the chosen word. The copy button's own value is empty.
+    const text = () => [...block.childNodes].map(node => node.value ?? node.textContent).join('');
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy';
@@ -159,7 +162,7 @@ function copyButtons() {
       clearTimeout(reset);
       const icon = button.querySelector('use');
       try {
-        await navigator.clipboard.writeText(value);
+        await navigator.clipboard.writeText(text());
         button.dataset.status = 'Copied';
         icon.setAttribute('href', '#check');
       } catch {
@@ -179,9 +182,12 @@ function copyButtons() {
 }
 
 navigation();
-testBench();
-demo();
-questions();
+if ($('.hero')) {
+  revealAnswer();
+  testBench();
+  demo();
+  questions();
+}
 copyButtons();
 document.body.classList.add('interactive');
 

@@ -24,7 +24,7 @@
       <a href="#top" class="brand"><img src="icon.svg" width="46" height="40" alt="">ShakeTest</a>
       <nav aria-label="Main" id="nav">
         <a href="#how">How it works</a>
-        <a href="#demo">Example</a>
+        <a href="docs.html">Docs</a>
         <a href="#faq">Questions</a>
       </nav>
       <a href="#setup" class="button small">Get started <svg class="icon diagonal" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -260,9 +260,8 @@
           <li>
             <h3>Get the project</h3>
             <p>Keep the folder somewhere permanent.</p>
-            <!-- TODO: replace <this repository> with the public address once there is one -->
-            <pre><code>git clone &lt;this repository&gt;
-cd windows-vm-lab</code></pre>
+            <pre><code>git clone --branch v0.1.0 https://github.com/<wbr>Wiktor102/ShakeTest
+cd ShakeTest</code></pre>
           </li>
           <li>
             <h3>Run setup</h3>
@@ -272,11 +271,11 @@ cd windows-vm-lab</code></pre>
           <li>
             <h3>Ask your agent</h3>
             <p>The skill you just installed tells your agent how to create a VM, test an app in it and clean up. So you only have to ask.</p>
-            <blockquote>Test my installer in a clean Windows VM. Open the app and save a screenshot of what happens. Remove the VM when you&rsquo;re done.</blockquote>
+            <blockquote>Test this <select aria-label="What to test"><option>project</option><option>app</option><option>solution</option><option>installer</option><option>game</option></select> in a clean Windows VM. Open the app and save a screenshot of what happens. Remove the VM when you&rsquo;re done.</blockquote>
           </li>
           <li id="commands">
             <h3>Or do it by hand</h3>
-            <p>This tests Notepad. To watch the VM, run <code>vmlab open demo</code> before you remove it. <code>vmlab help</code> lists every command.</p>
+            <p>Create a VM named <code>demo</code>, open Windows Notepad inside it, then save a screenshot before deleting the VM. See the <a href="docs.html#start">CLI docs</a> to launch your own app.</p>
             <pre><code>vmlab new demo
 vmlab start demo notepad
 vmlab screenshot demo

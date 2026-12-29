@@ -14,8 +14,8 @@ You need Windows 10 or 11 with virtualization enabled, 16 GB of memory and 40 GB
 1. Get the code and keep it somewhere permanent:
 
    ```
-   git clone <this repository>
-   cd windows-vm-lab
+   git clone --branch v0.1.0 https://github.com/Wiktor102/ShakeTest
+   cd ShakeTest
    ```
 
 2. Set it up. This downloads Windows from Microsoft (7 GB) and installs it once, which takes 30-60 minutes:

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLI reference | ShakeTest</title>
+  <meta name="description" content="All vmlab commands and options for creating, controlling and removing ShakeTest Windows VMs.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body id="top">
+  <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="arrow" d="M3 12h17m-7-7 7 7-7 7"/>
+      <path id="copy" d="M9 9h12v12H9zM15 6V3H3v12h3"/>
+      <path id="play" d="M5.5 3.5 20 12 5.5 20.5Z"/>
+      <path id="check" d="m3 13 6 6L21 5"/>
+    </defs>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a href="index.html#top" class="brand"><img src="icon.svg" width="46" height="40" alt="">ShakeTest</a>
+      <nav aria-label="Main" id="nav">
+        <a href="index.html#how">How it works</a>
+        <a href="docs.html" aria-current="page">Docs</a>
+        <a href="index.html#faq">Questions</a>
+      </nav>
+      <a href="index.html#setup" class="button small">Get started <svg class="icon diagonal" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </header>
+  <main class="wrap docs" id="main">
+    <p class="version">ShakeTest &middot; <a href="https://github.com/Wiktor102/ShakeTest/releases/tag/v0.1.0">v0.1.0</a></p>
+    <h1>CLI reference</h1>
+    <p>Run <code>vmlab</code> from PowerShell on your PC. After <a href="index.html#setup">setup</a>, try these commands one at a time. Once you see Notepad, run the second pair to save a screenshot and delete the VM.</p>
+    <pre><code>vmlab new demo
+vmlab open demo
+vmlab start demo notepad</code></pre>
+    <pre><code>vmlab screenshot demo
+vmlab remove demo</code></pre>
+    <p>Replace <code>&lt;vm&gt;</code> with the name printed by <code>new</code>. Square brackets mark optional arguments. Leave out the brackets when you type a command.</p>
+    <div class="contents"><a href="#lab">Setup</a><a href="#machines">VMs</a><a href="#apps">Apps and files</a><a href="#screen">Screen and input</a></div>
+    <section id="lab">
+      <h2>Setup</h2>
+      <dl>
+        <dt id="setup"><code>vmlab setup</code></dt>
+        <dd>Install Windows 11 once for all your VMs. Allow 30&ndash;60 minutes. You can run setup again.
+          <ul>
+            <li><code>-Iso &lt;file&gt;</code> uses a local Windows 11 Enterprise Evaluation ISO instead of downloading one.</li>
+            <li><code>-Backend hyperv|virtualbox</code> selects the VM provider. The default is Hyper-V, or VirtualBox on Windows Home.</li>
+            <li><code>-Data &lt;folder&gt;</code> sets where the lab stores its files and VMs.</li>
+            <li><code>-Rebuild</code> installs a fresh base image when the 90-day evaluation expires.</li>
+          </ul>
+        </dd>
+        <dt id="status"><code>vmlab status</code></dt>
+        <dd>Check the backend, data folder, Windows evaluation expiry and the names and states of your VMs.</dd>
+        <dt id="help"><code>vmlab help</code></dt>
+        <dd>List commands and options for your installed copy. Running <code>vmlab</code> alone does the same.</dd>
+        <dt id="uninstall"><code>vmlab uninstall</code></dt>
+        <dd>Delete the lab files created by setup, including the base image. Remove your VMs first.</dd>
+      </dl>
+    </section>
+    <section id="machines">
+      <h2>VMs</h2>
+      <dl>
+        <dt id="new"><code>vmlab new [name] [-Cpu &lt;n&gt;] [-Memory &lt;GB&gt;]</code></dt>
+        <dd>Create and boot a clean VM and print its name. Omit the name to generate one, or use 2&ndash;40 letters, digits, hyphens or underscores. The default is 4 GB of memory and 4 CPUs on Hyper-V or 2 on VirtualBox.</dd>
+        <dt id="open"><code>vmlab open &lt;vm&gt;</code></dt>
+        <dd>Watch the VM desktop in a window on your PC.</dd>
+        <dt id="restart"><code>vmlab restart &lt;vm&gt;</code></dt>
+        <dd>Restart Windows and wait for the desktop. Use this if the VM stops responding.</dd>
+        <dt id="remove"><code>vmlab remove &lt;vm&gt;</code></dt>
+        <dd>Permanently delete the VM and its disk. Copy out any files you want to keep first.</dd>
+      </dl>
+    </section>
+    <section id="apps">
+      <h2>Apps and files</h2>
+      <dl>
+        <dt id="start"><code>vmlab start &lt;vm&gt; [-Admin] &lt;program&gt; [arguments]</code></dt>
+        <dd>Launch a program on the running VM&rsquo;s desktop as a normal user. Add <code>-Admin</code> before the program to run it as administrator. In <code>vmlab start demo notepad</code>, <code>demo</code> is the VM and <code>notepad</code> is Windows Notepad inside it.</dd>
+        <dt id="copy-files"><code>vmlab copy &lt;from&gt; &lt;to&gt;</code></dt>
+        <dd>Copy a file or folder in either direction. Prefix the Windows path on the VM with its name. To test your own app, copy it in and launch it.
+          <pre><code>vmlab copy .\app.exe demo:C:\test\app.exe
+vmlab start demo C:\test\app.exe</code></pre>
+        </dd>
+        <dt id="exec"><code>vmlab exec &lt;vm&gt; &lt;command&gt;</code></dt>
+        <dd>Run PowerShell off screen as administrator and return its exit code. Use <code>-File &lt;script.ps1&gt;</code> in place of the command to read a script from your PC, or pipe PowerShell code to <code>vmlab exec &lt;vm&gt; -Stdin</code>. For visible windows, use <a href="#start">start</a>.
+          <pre><code>vmlab exec demo -File .\install.ps1</code></pre>
+        </dd>
+      </dl>
+    </section>
+    <section id="screen">
+      <h2>Screen and input</h2>
+      <dl>
+        <dt id="screenshot"><code>vmlab screenshot &lt;vm&gt; [file.png]</code></dt>
+        <dd>Save the VM screen on your PC and print the path. The default filename is the VM name followed by <code>.png</code>.</dd>
+        <dt id="click"><code>vmlab click &lt;vm&gt; &lt;x&gt; &lt;y&gt;</code></dt>
+        <dd>Click a point measured in pixels from the screenshot&rsquo;s left and top edges.</dd>
+        <dt id="type"><code>vmlab type &lt;vm&gt; &lt;text&gt;</code></dt>
+        <dd>Type into the focused window. Put text with spaces in quotes, as in <code>vmlab type demo "Hello world"</code>.</dd>
+        <dt id="key"><code>vmlab key &lt;vm&gt; &lt;keys&gt;</code></dt>
+        <dd>Press a key or shortcut, such as <code>enter</code> or <code>ctrl+shift+esc</code>.</dd>
+        <dt id="cua"><code>vmlab cua &lt;vm&gt; &lt;tool&gt; [json] [-Stdin] [-Out &lt;file.png&gt;]</code></dt>
+        <dd>Run a Cua Driver tool inside the VM. List windows to find their IDs, then use <code>describe</code> to check a tool&rsquo;s arguments. Supply them as JSON or pipe JSON with <code>-Stdin</code> if your shell strips quotes. Use <code>-Out</code> to save a returned image.
+          <pre><code>vmlab cua demo list_windows
+vmlab cua demo describe get_window_state</code></pre>
+        </dd>
+      </dl>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <a href="#top" class="brand"><img src="icon.svg" width="46" height="40" alt="">ShakeTest</a>
+      <span>Software under MIT license &middot; Site &copy; 2026 ShakeTest</span>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+</body>
+</html>
