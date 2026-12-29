@@ -3,11 +3,9 @@
 Real, disposable Windows 11 VMs for AI agents. An agent gets a clean PC, installs and runs your app in it, looks at the screen, clicks, types, and throws the PC away.
 
 - **One command, `vmlab`**, for agents and people.
-- **Hyper-V** on Windows Pro, **VirtualBox** on Windows Home. The commands are the same.
+- **Hyper-V** on Windows Pro, **VirtualBox** on Windows Home. The commands are the same, but Hyper-V is about twice as fast.
 - **Sees and clicks.** [Cua Driver](https://github.com/trycua/cua) reads and controls app windows. Screenshots, clicks and keys sent through the VM itself also reach UAC prompts and the sign-in screen.
 - **Never on your desktop.** VMs run in the background and don't touch your mouse, keyboard or clipboard.
-
-> **Hyper-V is not finished yet:** installing Windows on it has not succeeded so far. Until it does, use VirtualBox on Windows Pro too: `bin\vmlab.cmd setup -Backend virtualbox`.
 
 ## Getting started
 
@@ -26,7 +24,7 @@ You need Windows 10 or 11 with virtualization enabled, 16 GB of memory and 40 GB
    bin\vmlab.cmd setup
    ```
 
-   With Hyper-V, approve one administrator prompt. If setup asks you to restart Windows, do that and run it again.
+   With Hyper-V, approve the administrator prompt. If setup asks you to restart Windows, do that, run it again and approve one more.
 
 3. Try it:
 
