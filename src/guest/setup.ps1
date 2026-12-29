@@ -38,6 +38,7 @@ Set-Reg "$policies\Edge" HideFirstRunExperience 1
 Set-Reg "$policies\Windows\CloudContent" DisableWindowsConsumerFeatures 1
 Set-Reg "$policies\Windows\CloudContent" DisableSoftLanding 1
 Set-Reg 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\UserProfileEngagement' ScoobeSystemSettingEnabled 0
+Set-Reg 'HKCU:\Control Panel\Desktop' ForegroundLockTimeout 0 # Let started apps open in front.
 Set-Reg 'HKLM:\SYSTEM\CurrentControlSet\Control\Network\NewNetworkWindowOff' Off 1
 Remove-ItemProperty 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run' OneDrive* -ErrorAction SilentlyContinue
 
