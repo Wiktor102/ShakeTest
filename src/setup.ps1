@@ -33,7 +33,7 @@ function New-IsoFile([string]$Folder, [string]$Path) {
 }
 
 function Enable-HyperV {
-    Write-Step 'Hyper-V needs administrator rights once. Approve the Windows prompt.'
+    Write-Step 'Hyper-V needs administrator rights. Approve the Windows prompt.'
     $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
     $arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$PSScriptRoot\enable-hyperv.ps1`" -UserSid $sid -LabRoot `"$LabRoot`""
     $process = Start-Process powershell.exe -Verb RunAs -ArgumentList $arguments -Wait -PassThru

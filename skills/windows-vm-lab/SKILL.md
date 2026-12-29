@@ -52,5 +52,5 @@ Take a new screenshot after each action. A window can need a second to change.
 ## Setup
 
 1. Find the lab's folder: this skill is in `<lab>\skills\windows-vm-lab` (the skill folder may be a link).
-2. Tell the user: setup downloads 7 GB, takes 30-60 minutes, needs 40 GB of disk space, and shows one administrator prompt if it uses Hyper-V.
+2. Tell the user: setup downloads 7 GB, takes 30-60 minutes, needs 40 GB of disk space, and shows an administrator prompt if it uses Hyper-V. If Hyper-V was off, they also have to restart Windows and approve a second prompt.
 3. Run `<lab>\bin\vmlab.cmd setup` in the background. It is safe to run again after a failure.

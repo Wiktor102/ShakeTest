@@ -1,4 +1,5 @@
-# The only part of vmlab that needs administrator rights. `vmlab setup` runs it once.
+# The only part of vmlab that needs administrator rights. `vmlab setup` runs it once, or again after the restart
+# if Hyper-V was off, because the TPM commands come with Hyper-V.
 param([Parameter(Mandatory)][string]$UserSid, [Parameter(Mandatory)][string]$LabRoot)
 $ErrorActionPreference = 'Stop'
 try {
