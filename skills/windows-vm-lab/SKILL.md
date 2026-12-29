@@ -40,7 +40,10 @@ Use the VM's own screen for everything else, such as UAC prompts, the sign-in sc
 vmlab screenshot <vm> screen.png
 vmlab click <vm> 720 450                     # a point on that screenshot
 vmlab key <vm> alt+y                         # approves a UAC prompt
+vmlab type <vm> "some text"                  # goes to the window in front
 ```
+
+A new window can open behind others. Before typing, run `vmlab cua <vm> bring_to_front '{"pid":1,"window_id":2}'`.
 
 If the VM stops answering, `vmlab restart <vm>` rescues it.
 

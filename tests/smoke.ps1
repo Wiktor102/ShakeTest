@@ -58,7 +58,8 @@ try {
     }
     Test 'type and key reach the desktop' {
         vmlab start $vm powershell -NoExit -Command '$host.UI.RawUI.WindowTitle = ''typing'''
-        [void](Wait { Get-Window '*typing*' })
+        $window = Wait { Get-Window '*typing*' }
+        [void](vmlab cua $vm bring_to_front "{\`"pid\`":$($window.pid),\`"window_id\`":$($window.window_id)}")
         vmlab type $vm "'typed' > C:\Users\Public\typed.txt"
         vmlab key $vm enter
         Wait { (vmlab exec $vm 'Get-Content C:\Users\Public\typed.txt -ErrorAction SilentlyContinue') -eq 'typed' }
