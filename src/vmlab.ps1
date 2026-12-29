@@ -211,11 +211,15 @@ function Invoke-GuestCommand($Machine, [string]$Code) {
         [Threading.Thread]::CurrentThread.CurrentCulture = [Threading.Thread]::CurrentThread.CurrentUICulture = 'en-US'
         $global:LASTEXITCODE = 0
         $failed = $false
+        # Only a script file passes on the code of "exit 3".
+        $file = "$env:TEMP\vmlab-$([guid]::NewGuid()).ps1"
+        [IO.File]::WriteAllText($file, $Code, [Text.Encoding]::UTF8)
         try {
-            & ([scriptblock]::Create($Code)) 2>&1 |
+            & $file 2>&1 |
                 ForEach-Object { if ("$($_.FullyQualifiedErrorId)" -like 'NativeCommandError*') { "$_" } else { $_ } } |
                 Out-String -Stream -Width 300
         } catch { ($_ | Out-String).TrimEnd(); $failed = $true }
+        Remove-Item $file
         [pscustomobject]@{ VmlabExitCode = if ($LASTEXITCODE) { $LASTEXITCODE } else { [int]$failed } }
     } $Code | ForEach-Object {
         if ($_ -is [string]) { $_ } else { $script:ExitCode = $_.VmlabExitCode }
