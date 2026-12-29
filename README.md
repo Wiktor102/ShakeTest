@@ -66,4 +66,6 @@ An agent can do the setup as well. Tell it: *"Set up the Windows VM lab in this 
 
 ## License
 
-[MIT](LICENSE)
+The [MIT License](LICENSE) covers all original work in this repository except the [website](site/) and the ShakeTest name, logo, and other branding. All rights reserved for the website and branding.
+
+Third-party materials retain their own licenses.
