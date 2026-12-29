@@ -57,7 +57,7 @@ function New-Machine([string]$Name, [string]$Folder, [string]$Disk, [string[]]$I
     $id = [guid]::NewGuid().ToString()
     [void](Invoke-VBox createvm --name "vmlab-$Name" --uuid $id --ostype Windows11_64 --basefolder $Folder --register)
     try {
-        # With the default paravirtualization, one in three restarts of Windows froze.
+        # Windows sometimes freezes while it restarts. With the default paravirtualization, that was one in three times.
         [void](Invoke-VBox modifyvm $id --memory ($MemoryGB * 1024) --cpus $Cpu --firmware efi --tpm-type '2.0' --rtc-use-utc on --paravirt-provider minimal `
             --vram 128 --graphicscontroller vboxsvga --mouse usbtablet --usb-ohci off --usb-xhci on --audio-enabled off `
             --clipboard-mode disabled --drag-and-drop disabled --boot1 disk --boot2 dvd --boot3 none --boot4 none `
