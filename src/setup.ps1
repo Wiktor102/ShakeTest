@@ -111,8 +111,9 @@ function New-BaseImage([string]$Iso) {
         $machine | Add-Member @{ Name = 'base'; Disk = $disk }
         Write-Json "$build\vm.json" $machine
         Start-Machine $machine
-        # The installer waits a few seconds for "Press any key to boot from CD or DVD".
-        foreach ($attempt in 1..20) { Start-Sleep -Seconds 1; try { Send-Scancodes $machine (0x1C, 0x9C) } catch { } }
+        # The installer waits a few seconds for "Press any key to boot from CD or DVD". Z does nothing if it has
+        # already started. Enter would press its Cancel button.
+        foreach ($attempt in 1..20) { Start-Sleep -Seconds 1; try { Send-Scancodes $machine (0x2C, 0xAC) } catch { } }
 
         $deadline = (Get-Date).AddHours(2)
         $picture = ''
