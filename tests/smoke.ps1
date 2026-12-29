@@ -28,7 +28,7 @@ Set-Content "$work\script.ps1" "'from a file'; exit 3"
 try {
     Test 'new' { (vmlab new $vm) -eq $vm }
     Test 'status lists the VM' { (vmlab status) -match $vm }
-    Test 'exec prints output' { (vmlab exec $vm '"one two"; whoami') -join '|' -eq 'one two|vmlab-pc\vmlab' }
+    Test 'exec prints output' { (vmlab exec $vm '''one two''; whoami') -join '|' -eq 'one two|vmlab-pc\vmlab' }
     Test 'exec has administrator rights' { [int](vmlab exec $vm '(whoami /groups | Select-String S-1-16-12288).Count') -eq 1 }
     Test 'exec returns exit codes' { [void](vmlab exec $vm 'cmd /c exit 7'); $LASTEXITCODE -eq 7 }
     Test 'exec reports errors' { $text = vmlab exec $vm 'throw "broken"'; $LASTEXITCODE -eq 1 -and "$text" -match 'broken' }
@@ -39,7 +39,7 @@ try {
     Test 'copy a file out' { vmlab copy "${vm}:C:\test\folder\a.txt" "$work\back.txt"; (Get-Content "$work\back.txt") -eq 'hello' }
 
     Test 'start opens a window as a normal user' {
-        vmlab start $vm powershell -NoExit -Command '$host.UI.RawUI.WindowTitle = "smoke"; whoami /groups > C:\Users\Public\groups.txt'
+        vmlab start $vm powershell -NoExit -Command '$host.UI.RawUI.WindowTitle = ''smoke''; whoami /groups > C:\Users\Public\groups.txt'
         (Wait { Get-Window '*smoke*' }) -and (vmlab exec $vm 'Get-Content C:\Users\Public\groups.txt') -match 'S-1-16-8192'
     }
     Test 'cua saves a picture of a window' {
@@ -57,7 +57,7 @@ try {
         Wait { "$(vmlab cua $vm get_window_state "{$target}")" -match 'Display is 7' }
     }
     Test 'type and key reach the desktop' {
-        vmlab start $vm powershell -NoExit -Command '$host.UI.RawUI.WindowTitle = "typing"'
+        vmlab start $vm powershell -NoExit -Command '$host.UI.RawUI.WindowTitle = ''typing'''
         [void](Wait { Get-Window '*typing*' })
         vmlab type $vm "'typed' > C:\Users\Public\typed.txt"
         vmlab key $vm enter
