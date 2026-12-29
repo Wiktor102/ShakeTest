@@ -1,232 +1,324 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Testburn: test Windows apps on a PC you can throw away</title>
-<meta name="description" content="Testburn gives AI coding agents real, disposable Windows 11 VMs. The agent installs your app, looks at the screen, clicks through it and deletes the PC.">
-<meta name="theme-color" content="#bfdccf">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js')</script>
-<script src="script.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShakeTest | Test Windows apps in disposable VMs</title>
+  <meta name="description" content="Give your AI coding agent a clean Windows 11 virtual machine to install and test your app while you keep using your desktop.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to the page</a>
-
-<header class="top">
-  <a class="mark" href="#" aria-label="Testburn"><span aria-hidden="true"><i>T</i><i>e</i><i>s</i><i>t</i><i>b</i><i>u</i><i>r</i><i>n</i></span></a>
-  <nav aria-label="Page">
-    <a href="#reads">What it sees</a>
-    <a href="#commands">Commands</a>
-    <a href="#setup">Set it up</a>
-  </nav>
-</header>
-
-<main id="main">
-
-<section class="hero">
-  <h1 aria-label="Test Windows apps on a PC you can throw away"><span aria-hidden="true">Test Windows apps on <br>a PC <span class="keep">you can</span> <span class="ramp"><i>t</i><i>h</i><i>r</i><i>o</i><i>w</i> <i>a</i><i>w</i><i>a</i><i>y</i></span></span></h1>
-  <div class="lede">
-    <p>Testburn gives AI coding agents real Windows 11 virtual machines. The agent installs your app in one, looks at the screen, clicks and types, then deletes the whole PC.</p>
-    <a class="slab" href="#setup">Set it up</a>
-  </div>
-</section>
-
-<section class="run" aria-label="One test, from a clean PC to a deleted one">
-  <div class="rig">
-    <svg class="scene l" viewBox="0 0 200 640" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-      <path class="s1" d="M24 130V640M52 130V640M24 140l28 40-28 40 28 40-28 40 28 40-28 40 28 40-28 40 28 40-28 40 28 40-28 40 28 40M52 250h36M52 420h36"/>
-      <path class="f1" d="M120 40C146 84 154 134 154 184V500H86V184C86 134 94 84 120 40z"/>
-      <path class="f2" d="M120 40C146 84 154 134 154 184V500H132V184C132 134 130 84 120 40zM86 190h68v7H86zM86 336h68v7H86zM86 470h68v7H86zM86 410L60 500v26h26zM154 410l26 90v26h-26z"/>
-      <path class="f2" d="M106 500h28l12 40H94zM56 526h22v114H56zM162 526h22v114h-22z"/>
-      <g class="lit">
-        <g fill="#fff"><circle class="puff" cx="40" cy="622" r="34"/><circle class="puff" cx="196" cy="618" r="40"/><circle class="puff" cx="4" cy="634" r="26"/><circle class="puff" cx="152" cy="632" r="24"/><circle class="puff" cx="86" cy="634" r="22"/></g>
-        <g class="flame"><path fill="#ff5a1f" d="M96 540h48c10 40 4 74-24 100-28-26-34-60-24-100z"/><path fill="#ffd34d" d="M106 540h28c6 28 2 50-14 70-16-20-20-42-14-70z"/></g>
-      </g>
-    </svg>
-    <svg class="scene r" viewBox="0 0 200 640" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-      <path class="s1" d="M160 210V640M146 300h28M150 250h20M62 540V640M118 540V640M62 560l56 60M118 560l-56 60M90 440V396h70"/>
-      <circle class="f1" cx="90" cy="492" r="54"/><path class="f2" d="M90 438a54 54 0 0 1 0 108 84 84 0 0 0 0-108z"/><path class="f2" d="M36 489h108v7H36z"/>
-    </svg>
-    <div class="beam" aria-hidden="true"></div>
-    <div class="truss l" aria-hidden="true"></div>
-    <div class="truss r" aria-hidden="true"></div>
-    <div class="bay">
-      <p class="empty" aria-hidden="true"><b>vmlab status</b>VMs: none</p>
-      <canvas aria-hidden="true"></canvas>
+<body id="top">
+  <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="arrow" d="M3 12h17m-7-7 7 7-7 7"/>
+      <path id="copy" d="M9 9h12v12H9zM15 6V3H3v12h3"/>
+      <path id="play" d="M5.5 3.5 20 12 5.5 20.5Z"/>
+      <path id="check" d="m3 13 6 6L21 5"/>
+    </defs>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a href="#top" class="brand"><img src="icon.svg" width="46" height="40" alt="">ShakeTest</a>
+      <nav aria-label="Main" id="nav">
+        <a href="#how">How it works</a>
+        <a href="#commands">Commands</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#setup" class="button small">Get started <svg class="icon diagonal" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     </div>
-    <div class="clamp l" aria-hidden="true"></div>
-    <div class="clamp r" aria-hidden="true"></div>
-
-    <ol class="steps">
-      <li>
-        <figure><img src="shots/clean.webp" width="1440" height="900" alt="A clean Windows 11 desktop with only the Recycle Bin and Microsoft Edge on it"></figure>
-        <div class="cap">
-          <h2>Start with a clean PC</h2>
-          <p>It's Windows 11 with nothing of yours on it. None of the runtimes, settings and leftovers your own PC has collected over the years.</p>
-          <pre><code>vmlab new demo</code></pre>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="pitch">
+        <h1 id="headline">Test your app<br>on a clean<br><span class="print">Windows VM.</span></h1>
+        <p>ShakeTest gives your AI coding agent a disposable Windows&nbsp;11 PC. It can install and test your app while you keep using your desktop.</p>
+        <div class="actions">
+          <a class="button primary" href="#setup">Get started <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button outline" href="#demo" id="watch"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#play"/></svg>Watch demo</a>
         </div>
-      </li>
-      <li>
-        <figure><img src="shots/uac.webp" width="1440" height="900" fetchpriority="high" alt="User Account Control asks whether KettleSetup.exe, from an unknown publisher, may make changes to the device"></figure>
-        <div class="cap">
-          <h2>Run your installer</h2>
-          <p>Windows asks for permission and the agent answers. Its keys go through the VM itself, so they work in UAC prompts and on the sign-in screen too.</p>
-          <pre><code>vmlab copy KettleSetup.exe demo:C:\test\KettleSetup.exe
-vmlab start demo C:\test\KettleSetup.exe
-vmlab key demo alt+y</code></pre>
-        </div>
-      </li>
-      <li>
-        <figure><img src="shots/install.webp" width="1440" height="900" alt="The Kettle installer on its Ready to Install page, with the agent's blue pointer on the Install button"></figure>
-        <div class="cap">
-          <h2>Click through it</h2>
-          <p>The agent reads the buttons in the window and picks one. That blue pointer is the agent's.</p>
-          <pre><code>vmlab cua demo list_windows
-vmlab cua demo click '{"pid":4056,<wbr>"window_id":393802,<wbr>"element_token":"s00000001:0"}'</code></pre>
-        </div>
-      </li>
-      <li>
-        <figure><img src="shots/broken.webp" width="1440" height="900" alt="An error from Kettle.exe: You must install .NET Desktop Runtime to run this application"></figure>
-        <div class="cap">
-          <h2>There's the bug</h2>
-          <p>The app needs .NET and its installer never checked. The PC you built it on has .NET, so you'd have heard about this from a customer.</p>
-          <pre><code>vmlab screenshot demo</code></pre>
-        </div>
-      </li>
-      <li>
-        <div class="cap">
-          <h2>Throw the PC away</h2>
-          <p>The VM is deleted, along with everything the installer did to it. You have nothing to uninstall.</p>
-          <pre><code>vmlab remove demo</code></pre>
-        </div>
-      </li>
-      <li>
-        <figure class="drop"><img src="shots/fixed.webp" width="1440" height="900" alt="The Kettle tea timer running in a new VM, counting down from four minutes, with the agent's pointer on its Stop button"></figure>
-        <div class="cap">
-          <h2>Fix it and try a new one</h2>
-          <p>This build brings its own .NET. The agent makes another clean VM, installs it, presses Start, and the timer runs.</p>
-          <pre><code>vmlab new demo
-vmlab exec demo "Start-Process C:\test\KettleSetup.exe /VERYSILENT -Wait"
-vmlab start demo "C:\Program Files\Kettle\Kettle.exe"</code></pre>
-        </div>
-      </li>
-    </ol>
-    <div class="jump" role="group" aria-label="Jump to a step" hidden>
-      <button type="button">New PC</button><button type="button">Installer</button><button type="button">Clicks</button><button type="button">Bug</button><button type="button">Delete</button><button type="button">Again</button>
-    </div>
-  </div>
-</section>
+      </div>
+      <div class="scene">
+        <svg class="wave" viewBox="0 0 1000 300" fill="none" stroke-width="6" aria-hidden="true">
+          <defs><path id="waveform"/></defs>
+          <use href="#waveform" stroke="#ff5148"/>
+          <use href="#waveform" stroke="#3041f5" x="9" y="-5"/>
+        </svg>
+        <button class="rig" title="Click to shake" aria-label="Shake the test bench" type="button">
+          <svg class="machine" viewBox="0 0 760 640" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+            fill="var(--paper)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+            <defs>
+              <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+                <path d="M1 1h.1m1.9 2h.1" stroke-width="1.25"/>
+              </pattern>
+              <pattern id="shade" width="5" height="5" patternUnits="userSpaceOnUse">
+                <path d="M1 1h.1m2.4 2.5h.1" stroke-width="2.6"/>
+              </pattern>
+              <pattern id="floor" width="5" height="5" patternUnits="userSpaceOnUse">
+                <path d="M1 1h.1m2.4 2.5h.1" stroke-width="1.55"/>
+              </pattern>
+              <pattern id="stripes" width="26" height="24" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)">
+                <path d="M0 0h13v24H0z" fill="var(--paper)" stroke="none"/>
+              </pattern>
+              <g id="screw" stroke-width="2.5">
+                <circle r="7"/><path d="m-4 3 8-6"/>
+              </g>
+              <g id="nut" stroke-width="3">
+                <path d="M-17-10-6-20H12L21-4 13 11 2 20H-15L-24 5Z" fill="var(--blue)"/>
+                <path d="M-24 5-15-10H2L11 5 2 20H-15Z"/>
+                <path d="M2-10 12-20M11 5 21-4M2 20l11-9" fill="none"/>
+                <circle cx="-6" cy="5" r="7" fill="var(--ink)"/>
+              </g>
+              <g id="bolt" stroke-width="3">
+                <path d="M-8 0h16v33q-8 6-16 0z"/>
+                <path d="m-8 11 16-4m-16 11 16-4m-16 11 16-4m-16 11 16-4"/>
+                <path d="m-15-12 9-5H8l8 5V1L8 6H-6l-9-5z"/>
+                <path d="m-15-12 9 5H8l8-5M8-7V6M-6-7V6" fill="none"/>
+              </g>
+              <g id="loop">
+                <defs><path id="coil" d="M-22 0C-34 7-18 17 20 15Q29 14 24 8" fill="none"/></defs>
+                <use href="#coil" stroke-width="12"/>
+                <use href="#coil" stroke-width="5" stroke="var(--paper)"/>
+              </g>
+              <g id="spring">
+                <path d="M-22 78v-8l44-9v-9l-44 1V42l44-11v-8l-44 2V12l44-9" fill="var(--ink)" stroke-width="12"/>
+                <use href="#loop"/><use href="#loop" y="15"/><use href="#loop" y="30"/><use href="#loop" y="45"/><use href="#loop" y="60"/>
+              </g>
+              <g id="foot">
+                <path fill="var(--ink)" d="M-30-10h60v18c0 12-60 12-60 0Z"/>
+                <path d="M-30 3c0 11 60 11 60 0" fill="none" stroke="var(--paper)" stroke-width="2"/>
+              </g>
+              <g id="vent">
+                <path d="M0 0v42m7-42v42m7-42v42m7-42v42m7-42v42m7-42v42m7-42v42m7-42v42"/>
+              </g>
+            </defs>
+            <!-- Cast shadow and the fixed half of the shaker -->
+            <path d="m15 555 219-77 473 42-135 110Z" fill="url(#floor)" stroke="none"/>
+            <g transform="matrix(1 .085 0 1 98 518)">
+              <use href="#foot" x="42" y="33"/><use href="#foot" x="390" y="33"/><use href="#foot" x="542" y="-43"/>
+              <path d="M0 0 135-79H572V-42L437 37H0Z" fill="var(--ink)"/>
+              <path d="M0 0 135-79H572L437 0Z" fill="var(--blue)"/>
+              <path d="M2-1 135-79H570L437-1Z" fill="url(#shade)" stroke="none"/>
+              <path d="M437 3 572-77V-44L437 35Z" fill="var(--blue)"/>
+              <path d="M437 3 572-77V-44L437 35Z" fill="url(#shade)" stroke="none"/>
+              <path d="M0 0H437V37H0Z" fill="var(--blue)"/>
+              <path d="M3 4H434" stroke="var(--paper)" stroke-width="2"/>
+              <use href="#screw" x="19" y="20"/><use href="#screw" x="418" y="20"/>
+              <path fill="var(--ink)" d="M147 8h143v21H147z"/>
+              <path fill="url(#stripes)" stroke="none" d="M149 9h139v19H149z"/>
+            </g>
+            <g class="springs">
+              <use href="#spring" x="259" y="397"/><use href="#spring" x="609" y="428"/>
+              <use href="#spring" x="160" y="441"/><use href="#spring" x="346" y="457"/>
+              <use href="#spring" x="502" y="470"/>
+            </g>
+            <g class="shaker">
+              <g transform="matrix(1 .085 0 1 91 405)">
+                <path d="M0 0 135-79H586V-45L451 34H0Z" fill="var(--ink)"/>
+                <path d="M0 0 135-79H586L451 0Z"/>
+                <path d="M0 0 135-79H586L451 0Z" fill="url(#dots)"/>
+                <path d="M451 0 586-79V-45L451 34Z" fill="var(--blue)"/>
+                <path d="M451 0 586-79V-45L451 34Z" fill="url(#shade)"/>
+                <path d="M0 0H451V34H0Z" fill="var(--blue)"/>
+                <path d="M4 5H446" stroke="var(--paper)" stroke-width="2"/>
+                <use href="#screw" x="20" y="18"/><use href="#screw" x="430" y="18"/>
+                <use href="#screw" x="226" y="18"/>
+                <path d="M48-15h376l126-60H166Z" fill="var(--ink)"/>
+              </g>
+              <!-- CRT case, with two offset passes of ink -->
+              <g transform="matrix(1 .085 0 1 144 88)">
+                <defs><path id="case" d="M0 22Q0 6 15 0L111-55Q119-60 135-60H459Q484-60 484-37V218Q484 232 472 239L375 297Q367 301 355 301H24Q0 301 0 277Z"/></defs>
+                <use href="#case" x="-12" y="5" fill="var(--red)" stroke="var(--red)"/>
+                <use href="#case" x="13" y="-5" fill="var(--blue)" stroke="var(--blue)"/>
+                <use href="#case"/>
+                <path d="M363 0 464-59Q484-58 484-37V218Q484 232 472 239L375 297 363 280Z" fill="url(#dots)"/>
+                <path d="M380 279 483 218Q483 231 472 239L375 297Z" fill="url(#shade)" stroke="none"/>
+                <path d="M394-12Q405-8 405 8V257Q405 278 392 286" stroke-width="2.5" fill="none"/>
+                <g transform="matrix(1 -.59 0 1 419 16)">
+                  <use href="#vent"/><use href="#vent" y="49"/><use href="#vent" y="185"/>
+                </g>
+                <path d="M78-13 139-49H317L256-13Z" fill="url(#dots)" stroke-width="2"/>
+                <path d="M93-18 137-44m-27 26 44-26m-27 26 44-26m-27 26 44-26m-27 26 44-26m-27 26 44-26m-27 26 44-26m-27 26 44-26m-27 26 44-26m-27 26 44-26" stroke-width="5"/>
+                <rect width="383" height="301" rx="23"/>
+                <path d="M3 275Q5 293 24 293H354Q373 293 378 276" fill="none" stroke-width="5"/>
+                <rect x="18" y="17" width="347" height="231" rx="21" fill="url(#shade)" stroke-width="3"/>
+                <path d="M19 54V38Q19 18 42 18H345Q363 18 364 37L351 45 34 232 19 242Z" fill="var(--ink)" stroke="none"/>
+                <rect x="33" y="30" width="318" height="204" rx="16" fill="var(--blue)" stroke-width="5"/>
+                <path d="m35 143 84-111h47L35 205ZM224 232 349 64v50l-87 118Z" fill="#7784ff" opacity=".38" stroke="none"/>
+                <path d="M39 69V52Q39 36 56 36H89M296 228h33q16 0 16-16v-14" stroke="#a3aaff" stroke-width="3" fill="none"/>
+                <!-- A tiny installer on the glass -->
+                <g transform="translate(78 71)" stroke-width="3">
+                  <rect x="6" y="7" width="224" height="122" fill="var(--ink)"/>
+                  <rect width="224" height="122"/>
+                  <path d="M5 5h214v27H5Z" fill="var(--ink)" stroke="none"/>
+                  <text x="12" y="24" fill="var(--paper)" stroke="none" font-family="Consolas,monospace" font-size="16" font-weight="bold">Setup.exe</text>
+                  <path d="M196 9h18v18h-18Z" stroke="none"/>
+                  <path d="m201 14 8 8m-8 0 8-8" stroke-width="2.5"/>
+                  <text x="18" y="65" stroke="none" fill="var(--ink)" font-size="20" font-family="Consolas,monospace" font-weight="bold" class="installing">Installing...</text>
+                  <text x="18" y="65" stroke="none" fill="var(--ink)" font-size="20" font-family="Consolas,monospace" font-weight="bold" class="installed">Installed!</text>
+                  <path d="M18 80h188v24H18z"/>
+                  <path d="M23 92h131" stroke="var(--blue)" stroke-dasharray="10 4" stroke-width="14" stroke-linecap="butt"/>
+                  <path class="installed" d="M163 92h39" stroke="var(--blue)" stroke-dasharray="10 4" stroke-width="14" stroke-linecap="butt"/>
+                </g>
+                <path d="M266 160v57l15-14 10 23 12-6-10-22h20Z" fill="var(--ink)"/>
+                <path class="pointer" d="M261 154v57l15-14 10 23 12-6-10-22h20Z"/>
+                <path d="M25 260h36v23H25z" fill="var(--ink)" stroke-width="2"/>
+                <path d="M30 271h6l4-7 6 15 4-8h6" fill="none" stroke="var(--paper)" stroke-width="2.5"/>
+                <path d="M77 265h31m-31 6h31m-31 6h31" stroke-width="3"/>
+                <circle cx="285" cy="271" r="5" fill="var(--red)" stroke-width="2.5"/>
+                <rect x="307" y="259" width="46" height="23" rx="5" fill="var(--ink)"/>
+                <rect x="307" y="259" width="42" height="19" rx="4" stroke-width="3"/>
+                <path d="M328 264v7" stroke-width="3"/>
+              </g>
+            </g>
+            <!-- Hardware coming loose -->
+            <g class="loose">
+              <use href="#nut" transform="translate(76 79) rotate(-23) scale(.8)"/>
+              <use href="#bolt" transform="translate(685 78) rotate(45) scale(.95)"/>
+              <use href="#nut" transform="translate(705 365) rotate(42) scale(.72)"/>
+              <use href="#bolt" transform="translate(82 347) rotate(128) scale(.68)"/>
+            </g>
+            <g class="flecks" fill="none" stroke-width="5">
+              <path d="M92 154 53 131m50 3-12-25M650 154l39-28m-36 45 25-8M102 304l-32 19m36-3-15 17"/>
+              <path d="M114 63 96 23m39 38-1-24M653 288l47 10m-43 4 22 17" stroke="var(--red)"/>
+              <path d="m576 50 6-30m13 34 21-27M53 360l-18 17m60 0-13 25" stroke="var(--blue)"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </section>
+    <section id="how" class="steps" aria-label="How it works">
+      <div class="wrap">
+        <article>
+          <svg class="spot" viewBox="0 0 90 84" aria-hidden="true">
+            <g transform="translate(8 15) skewY(4)">
+              <path d="M0 0 17-9H71V37L54 46H0Z" fill="var(--blue)"/>
+              <path d="M0 0 17-9H71L54 0Z"/>
+              <path d="M0 0H54V46H0ZM14 55H41M23 47V55M32 47V55"/>
+              <path d="M5 5h44v32H5Z" fill="var(--blue)"/>
+              <path d="M17 12h20v18H17Z" stroke="none"/>
+              <path d="M27 11v20m-11-10h22" stroke="var(--blue)" stroke-width="2"/>
+              <path d="M39 41h7" stroke-width="2"/>
+            </g>
+          </svg>
+          <div><h2>Start clean</h2><p>Your agent gets a fresh Windows 11 VM running locally on your PC.</p></div>
+        </article>
+        <article>
+          <svg class="spot" viewBox="0 0 90 84" aria-hidden="true">
+            <path d="M8 14h58v46H8zM8 25h58" fill="var(--blue)" stroke="var(--blue)" transform="translate(6 -5)"/>
+            <path d="M8 14h58v46H8zM8 25h58M15 20h.5m5 0h.5m5 0h.5"/>
+            <path d="M17 34h25m-25 7h13" stroke="var(--blue)"/>
+            <path d="M44 37v38l10-10 7 15 9-5-7-15h14Z"/>
+            <path d="M34 34 27 27m18 2v-8M34 44h-9" stroke="var(--red)" transform="translate(4 -1)"/>
+          </svg>
+          <div><h2>Test the app</h2><p>It runs your installer, clicks buttons, and checks what appears on screen.</p></div>
+        </article>
+        <article>
+          <svg class="spot" viewBox="0 0 90 84" aria-hidden="true">
+            <g transform="rotate(10 47 50)">
+              <path d="m22 27 5 47h38l5-47Z" fill="var(--blue)"/>
+              <path d="m22 27 5 47h31l5-47Z"/>
+              <path d="m32 37 2 27m8-27v27m10-27-2 27"/>
+              <g transform="rotate(-22 20 24)">
+                <path d="M16 19h58v9H16ZM34 19v-7h21v7"/>
+              </g>
+            </g>
+            <path d="m11 37-8-2m10-5-5-6m71 11 7-5m-6 14 7 1" stroke="var(--red)"/>
+          </svg>
+          <div><h2>Throw it away</h2><p>Keep the screenshots and logs you need. Delete the VM and all its changes.</p></div>
+        </article>
+      </div>
+    </section>
 
-<p class="note">Those are real screenshots, taken with vmlab. Kettle is a small tea timer written for this page. Its missing .NET is real too.</p>
+    <section class="demo" id="demo" aria-labelledby="example">
+      <div class="wrap split">
+        <div>
+          <span class="kicker">Sample test run</span>
+          <h2 id="example">It worked on <br>my machine.</h2>
+          <p>We asked an agent to install Kettle and start a four-minute tea timer. Here&rsquo;s what it saw on a clean Windows desktop.</p>
+          <div class="controls">
+            <button type="button" class="transport" id="previous" aria-label="Previous step"><svg class="icon back" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" class="transport" id="playback" aria-label="Play demo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#play"/></svg></button>
+            <button type="button" class="transport" id="next" aria-label="Next step"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span class="count"></span>
+          </div>
+        </div>
+        <div class="slides" aria-label="Kettle installer screenshots">
+          <figure>
+            <div class="screen"><img src="shots/clean.webp" loading="lazy" alt="The Windows 11 desktop with only Edge and the Recycle Bin." width="1440" height="900"></div>
+            <figcaption><strong>A fresh PC.</strong> The agent creates a VM and copies the Kettle installer into it.</figcaption>
+          </figure>
+          <figure>
+            <div class="screen"><img src="shots/uac.webp" loading="lazy" alt="Windows asks for permission to run KettleSetup.exe." width="1440" height="900"></div>
+            <figcaption><strong>Windows asks for permission.</strong> The agent approves the prompt inside the VM with Alt+Y.</figcaption>
+          </figure>
+          <figure>
+            <div class="screen"><img src="shots/install.webp" loading="lazy" alt="Kettle Setup is ready to install." width="1440" height="900"></div>
+            <figcaption><strong>Setup looks fine.</strong> The agent clicks Install and tries to open Kettle.</figcaption>
+          </figure>
+          <figure>
+            <div class="screen"><img src="shots/broken.webp" loading="lazy" alt="Windows reports that Kettle needs the .NET Desktop Runtime." width="1440" height="900"></div>
+            <figcaption><strong>Kettle won&rsquo;t open.</strong> Our PC already had the .NET Desktop Runtime. The installer left it out.</figcaption>
+          </figure>
+          <figure>
+            <div class="screen"><img src="shots/fixed.webp" loading="lazy" alt="Kettle counting down from four minutes in the second VM." width="1440" height="900"></div>
+            <figcaption><strong>The fix works.</strong> On a second clean VM the agent installs the updated build, starts the timer, and sees it count down.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-<section class="reads" id="reads">
-  <div class="text">
-    <h2>It reads the window instead of guessing</h2>
-    <p><a href="https://github.com/trycua/cua">Cua Driver</a> runs inside the VM and lists every button and label in an app. The agent clicks a row from that list, even if another window is on top. Pick a row to see it in the window.</p>
-  </div>
-  <div class="xray">
-    <div class="win"><img src="shots/window.webp" width="604" height="461" loading="lazy" alt="Kettle's window: five drinks with their brewing times on the left, a 4:00 timer and a Start button on the right"><b class="box" aria-hidden="true"></b></div>
-    <div class="tree">
-      <p><code>vmlab cua demo get_window_state '{"pid":6236,"window_id":393886}'</code></p>
-      <ul>
-        <li><button type="button" data-b="467 0 46 30">[2] Button "Minimize"</button></li>
-        <li><button type="button" data-b="513 0 46 30">[3] Button "Maximize" <s>enabled=false</s></button></li>
-        <li><button type="button" data-b="559 0 45 30">[4] Button "Close"</button></li>
-        <li><button type="button" data-b="16 84 218 42">[5] RadioButton "Green tea"</button></li>
-        <li><button type="button" data-b="16 132 218 42">[6] RadioButton "Black tea" <s>selected=true</s></button></li>
-        <li><button type="button" data-b="16 180 218 42">[7] RadioButton "Rooibos"</button></li>
-        <li><button type="button" data-b="16 228 218 42">[8] RadioButton "Peppermint"</button></li>
-        <li><button type="button" data-b="16 276 218 42">[9] RadioButton "Instant noodles"</button></li>
-        <li><button type="button" data-b="334 172 184 88">Text "4:00" <s>id=Clock</s></button></li>
-        <li><button type="button" data-b="286 292 282 46">[10] Button "Start" <s>id=Go</s></button></li>
-      </ul>
-    </div>
-  </div>
-  <p class="else">Some things can't be read that way, like a UAC prompt or the sign-in screen. For those the agent takes a picture of the whole screen and clicks a point on it.</p>
-</section>
-
-<section class="yours">
-  <h2>Meanwhile, your mouse doesn't move</h2>
-  <div>
-    <p>VMs run in the background. They don't touch your mouse, keyboard or clipboard, so you can keep working while an agent clicks around in one.</p>
-    <p>Want to watch? <code>vmlab open demo</code> shows you the VM in a window.</p>
-  </div>
-</section>
-
-<section class="commands" id="commands">
-  <div class="text">
-    <h2>One command, for you or your agent</h2>
-    <p>It's called <code>vmlab</code>. Setup also installs a skill that teaches coding agents to use it, so you can just say "Test the installer in a Windows VM."</p>
-  </div>
-  <table>
-    <caption class="sr">The commands you need most</caption>
-    <tbody>
-      <tr><th scope="row"><code>vmlab new myvm</code></th><td>Creates a clean VM</td></tr>
-      <tr><th scope="row"><code>vmlab copy app.exe myvm:C:\test\app.exe</code></th><td>Copies files in, or out</td></tr>
-      <tr><th scope="row"><code>vmlab start myvm C:\test\app.exe</code></th><td>Opens a program on the VM's desktop, as a normal user</td></tr>
-      <tr><th scope="row"><code>vmlab exec myvm "Get-ChildItem C:\test"</code></th><td>Runs PowerShell as administrator, off screen</td></tr>
-      <tr><th scope="row"><code>vmlab screenshot myvm</code></th><td>Saves what is on the screen</td></tr>
-      <tr><th scope="row"><code>vmlab click myvm 720 450</code></th><td>Clicks a point on the screenshot</td></tr>
-      <tr><th scope="row"><code>vmlab key myvm alt+y</code></th><td>Presses keys, also in UAC prompts</td></tr>
-      <tr><th scope="row"><code>vmlab remove myvm</code></th><td>Deletes the VM</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section class="setup" id="setup">
-  <h2>Set it up once</h2>
-  <div class="cols">
-    <ol>
-      <li>
-        <h3>Get the code</h3>
-        <p>Keep it somewhere permanent.</p>
-        <!-- TODO: replace <this repository> with the public address once there is one -->
-        <pre><code>git clone &lt;this repository&gt;
-cd windows-vm-lab</code></pre>
-      </li>
-      <li>
-        <h3>Install Windows</h3>
-        <p>This downloads 7 GB from Microsoft and takes 30 to 60 minutes. You do it once, and new VMs start from that copy.</p>
+    <section class="wrap split setup" id="setup" aria-labelledby="setup-title">
+      <div>
+        <span class="kicker">Get started</span>
+        <h2 id="setup-title">Set up once.</h2>
+        <p>You need Windows 10 or 11 with virtualization enabled, 16 GB of RAM and 40 GB of free space.</p>
+        <p>On Windows Pro, setup uses Hyper-V. On Windows Home, <a href="#virtualbox">install VirtualBox first</a>.</p>
+      </div>
+      <div class="instructions">
+        <h3>Open PowerShell in the project folder</h3>
+        <p>Keep the project folder in a permanent location. This command downloads Windows 11 from Microsoft and installs it in a VM.</p>
         <pre><code>bin\vmlab.cmd setup</code></pre>
-      </li>
-      <li>
-        <h3>Try it</h3>
-        <p>Notepad is a fine first patient.</p>
+        <p>Allow 30 to 60 minutes for the 7 GB download and setup. If Hyper-V asks for a restart, run setup again afterward.</p>
+        <h3>Ask your coding agent</h3>
+        <p>Setup adds a skill that teaches your agent the <code>vmlab</code> commands. Try this in your app&rsquo;s project.</p>
+        <blockquote>Test my installer in a clean Windows VM. Open the app and save a screenshot of what happens. Remove the VM when you&rsquo;re done.</blockquote>
+      </div>
+    </section>
+    <section class="wrap split commands" id="commands" aria-labelledby="commands-title">
+      <div>
+        <span class="kicker">Commands</span>
+        <h2 id="commands-title">Try it yourself.</h2>
+        <p>Run a test with Notepad in PowerShell. Each command targets a VM called <code>demo</code>.</p>
+      </div>
+      <div>
         <pre><code>vmlab new demo
 vmlab start demo notepad
 vmlab screenshot demo
 vmlab remove demo</code></pre>
-      </li>
-    </ol>
-    <aside>
-      <h3>You need</h3>
-      <p>Windows 10 or 11 with virtualization turned on, 16 GB of memory and 40 GB of free disk space.</p>
-      <p>Windows Pro uses Hyper-V, and you approve one administrator prompt. Windows Home uses VirtualBox, which you install first:</p>
-      <pre><code>winget install Oracle.VirtualBox <span class="keep">--source winget</span></code></pre>
-      <h3>Before you rely on it</h3>
-      <p>Don't run malware in it. The VMs have internet access and a known password.</p>
-      <p>Windows is Microsoft's free Enterprise evaluation, for testing only. It expires after 90 days, and <code>vmlab setup -Rebuild</code> installs a fresh one.</p>
-      <p>To get rid of all of it, run <code>vmlab uninstall</code>.</p>
-    </aside>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="fired">
-    <p class="why">Engineers bolt a rocket engine to the ground and run it at full power, because the ground is a good place to find out what's wrong with it. That's a test burn. Your installer gets a VM.</p>
-    <svg class="engine" viewBox="0 0 640 250" aria-hidden="true">
-      <path fill="#123c3c" d="M0 226h640v24H0zM20 30h34v196H20zM54 60l70 40v14L54 76zM54 196l70-40v-14L54 180z"/>
-      <path fill="#1f5453" d="M118 84h92v88h-92zM210 100h44v56h-44z"/><path fill="#2f7371" d="M118 84h92v14h-92zM134 58h58v26h-58z"/>
-      <path fill="#2f7371" d="M254 108C290 102 330 84 366 54V202C330 172 290 154 254 148z"/><path fill="#1f5453" d="M254 134c40 8 80 28 112 52v16C330 172 290 154 254 148zM300 91l8-4v82l-8-4zM340 73l8-6v122l-8-6z"/>
-      <path fill="#1f5453" d="M150 172h24v54h-24zM330 190h16v36h-16z"/>
-      <g class="flame" style="--o:0 50%"><path fill="#ff5a1f" d="M366 66C470 52 560 74 660 100V156C560 182 470 204 366 190z"/><path fill="#ffd34d" d="M366 88C460 84 520 104 580 128 520 152 460 172 366 168z"/><path fill="#fff6dc" d="M366 106c60 0 96 10 130 22-34 12-70 22-130 22z"/></g>
-    </svg>
-  </div>
-  <p class="big" aria-hidden="true"><i>T</i><i>e</i><i>s</i><i>t</i><i>b</i><i>u</i><i>r</i><i>n</i></p>
-  <p class="small">Free under the MIT license. Windows is a trademark of Microsoft, which has nothing to do with this project.</p>
-</footer>
+        <p>To watch the desktop while the VM runs, use <code>vmlab open demo</code> before removing it. Run <code>vmlab help</code> for the full command list.</p>
+      </div>
+    </section>
+    <section class="wrap split faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">FAQ</h2>
+      <div>
+        <details><summary>Can I keep using my PC during a test?</summary><p>Yes. The VM runs in the background. Your agent can click and type inside it while you use your own mouse, keyboard and clipboard.</p></details>
+        <details id="virtualbox"><summary>How do I set up Windows Home?</summary><p>Install VirtualBox in PowerShell, then follow the <a href="#setup">setup instructions</a>.</p><pre><code>winget install Oracle.VirtualBox --source winget</code></pre></details>
+        <details><summary>How does the agent see my app?</summary><p><a href="https://github.com/trycua/cua">Cua Driver</a> reads the app&rsquo;s controls and clicks them, even when another window covers the app. For Windows permission prompts, the agent can take a screenshot of the whole VM and send keys directly.</p></details>
+        <details><summary>Which Windows license does the VM use?</summary><p>Setup downloads Microsoft&rsquo;s Windows 11 Enterprise evaluation for testing. It expires after 90 days. Run <code>vmlab setup -Rebuild</code> to install a fresh evaluation.</p></details>
+        <details><summary>Can I run untrusted software?</summary><p>Use ShakeTest for software you trust. The VMs have internet access and a known password. They aren&rsquo;t designed to contain malware.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <a href="#top" class="brand"><img src="icon.svg" width="46" height="40" alt="">ShakeTest</a>
+      <span>MIT license</span>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
 </body>
 </html>
