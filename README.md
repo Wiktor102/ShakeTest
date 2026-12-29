@@ -1,4 +1,4 @@
-# vmlab
+# ShakeTest
 
 Real, disposable Windows 11 VMs for AI agents. An agent gets a clean PC, installs and runs your app in it, looks at the screen, clicks, types, and throws the PC away.
 
