@@ -56,14 +56,15 @@ function Save-Screenshot($Machine, [string]$Path) {
     $settings = Get-CimInstance -Namespace root\virtualization\v2 -ClassName Msvm_VirtualSystemSettingData -Filter "InstanceID='Microsoft:$($Machine.Id)'"
     $image = Get-CimInstance -Namespace root\virtualization\v2 -ClassName Msvm_VirtualSystemManagementService |
         Invoke-CimMethod -MethodName GetVirtualSystemThumbnailImage -Arguments @{ TargetSystem = $settings; WidthPixels = $width; HeightPixels = $height }
-    # The size is wrong for a moment when the resolution changes. Copying too much data would crash PowerShell.
-    if ($image.ImageData.Count -ne 2 * $width * $height) { throw 'The VM is changing its screen. Try again.' }
+    # Hyper-V can return more data than the picture has. Copying all of it would crash PowerShell.
+    $size = 2 * $width * $height
+    if ($image.ImageData.Count -lt $size) { throw 'Hyper-V returned no picture. Try again.' }
 
     Add-Type -AssemblyName System.Drawing
     $format = [Drawing.Imaging.PixelFormat]::Format16bppRgb565
     $bitmap = [Drawing.Bitmap]::new([int]$width, [int]$height, $format)
     $data = $bitmap.LockBits([Drawing.Rectangle]::new(0, 0, $width, $height), 'WriteOnly', $format)
-    [Runtime.InteropServices.Marshal]::Copy([byte[]]$image.ImageData, 0, $data.Scan0, $image.ImageData.Count)
+    [Runtime.InteropServices.Marshal]::Copy([byte[]]$image.ImageData, 0, $data.Scan0, $size)
     $bitmap.UnlockBits($data)
     $bitmap.Save($Path, [Drawing.Imaging.ImageFormat]::Png)
     $bitmap.Dispose()
