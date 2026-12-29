@@ -56,7 +56,8 @@ function Save-Screenshot($Machine, [string]$Path) {
     $settings = Get-CimInstance -Namespace root\virtualization\v2 -ClassName Msvm_VirtualSystemSettingData -Filter "InstanceID='Microsoft:$($Machine.Id)'"
     $image = Get-CimInstance -Namespace root\virtualization\v2 -ClassName Msvm_VirtualSystemManagementService |
         Invoke-CimMethod -MethodName GetVirtualSystemThumbnailImage -Arguments @{ TargetSystem = $settings; WidthPixels = $width; HeightPixels = $height }
-    if (!$image.ImageData) { throw 'Hyper-V returned no picture.' }
+    # The size is wrong for a moment when the resolution changes. Copying too much data would crash PowerShell.
+    if ($image.ImageData.Count -ne 2 * $width * $height) { throw 'The VM is changing its screen. Try again.' }
 
     Add-Type -AssemblyName System.Drawing
     $format = [Drawing.Imaging.PixelFormat]::Format16bppRgb565
