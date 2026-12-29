@@ -6,8 +6,9 @@ $CuaSha256 = '6036137F22ABE69A80F8C7C5DD09B4E4178046F8C1B750AED4FB1200C1604E5C'
 
 function Write-Step([string]$Text) { Write-Host "[$(Get-Date -Format HH:mm)] $Text" }
 
-function Get-Download([string]$Url, [string]$Path) {
+function Get-Download([string]$What, [string]$Url, [string]$Path) {
     if (Test-Path -LiteralPath $Path) { return }
+    Write-Step "Downloading $What..."
     # curl.exe is part of Windows. It continues a download that was interrupted.
     & curl.exe --fail --location --retry 5 --continue-at - --silent --show-error --output "$Path.part" $Url
     if ($LASTEXITCODE) { throw "Could not download $Url" }
@@ -95,9 +96,8 @@ function New-BaseImage([string]$Iso) {
     $disk = "$base\base.$DiskExtension"
     $machine = $null
     try {
-        Write-Step "Downloading Cua Driver $CuaVersion..."
         $archive = "$Downloads\cua-driver-$CuaVersion.zip"
-        Get-Download "https://github.com/trycua/cua/releases/download/cua-driver-rs-v$CuaVersion/cua-driver-rs-$CuaVersion-windows-x86_64.zip" $archive
+        Get-Download "Cua Driver $CuaVersion" "https://github.com/trycua/cua/releases/download/cua-driver-rs-v$CuaVersion/cua-driver-rs-$CuaVersion-windows-x86_64.zip" $archive
         if ((Get-FileHash $archive).Hash -ne $CuaSha256) { Remove-Item $archive; throw 'The Cua Driver download is damaged. Try again.' }
         Expand-Archive $archive "$build\cua"
         Move-Item (Get-ChildItem "$build\cua")[0].FullName "$answers\cua-driver"
@@ -201,8 +201,7 @@ function Install-Lab {
 
     if ($rebuild -or !(Test-Path "$Data\base\base.json")) {
         if (!$iso) {
-            Write-Step 'Downloading the Windows 11 Enterprise evaluation from Microsoft (7 GB)...'
-            Get-Download $IsoUrl ($iso = "$Downloads\windows.iso")
+            Get-Download 'the Windows 11 Enterprise evaluation from Microsoft (7 GB)' $IsoUrl ($iso = "$Downloads\windows.iso")
         }
         New-BaseImage (Resolve-Path -LiteralPath $iso).ProviderPath
     }
