@@ -115,8 +115,18 @@ function New-BaseImage([string]$Iso) {
         foreach ($attempt in 1..20) { Start-Sleep -Seconds 1; try { Send-Scancodes $machine (0x1C, 0x9C) } catch { } }
 
         $deadline = (Get-Date).AddHours(2)
+        $picture = ''
         while ($true) {
             Start-Sleep -Seconds 15
+            # The installer's screen always moves. If it doesn't for 5 minutes, the VM froze during a restart.
+            try { Save-Screenshot $machine "$build\screen.png"; $now = (Get-FileHash "$build\screen.png").Hash } catch { $now = '' }
+            if (!$now -or $now -ne $picture) { $picture = $now; $changed = Get-Date }
+            elseif ((Get-Date) -gt $changed.AddMinutes(5)) {
+                Write-Step 'The VM froze. Turning it off and on...'
+                Stop-Machine $machine
+                Start-Machine $machine
+                $changed = Get-Date
+            }
             if ((Get-Date) -gt $deadline) { throw 'Windows did not finish installing within 2 hours.' }
             try { $session = Connect-Machine $machine $Credential } catch { continue }
             try { if (Invoke-Command -Session $session { Test-Path C:\vmlab\ready }) { break } } catch { } finally { Remove-PSSession $session }
