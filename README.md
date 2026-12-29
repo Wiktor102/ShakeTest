@@ -59,6 +59,8 @@ An agent can do the setup as well. Tell it: *"Set up the Windows VM lab in this 
 
 - **Windows license.** VMs use Microsoft's free Windows 11 Enterprise evaluation, which is for testing only and expires after 90 days. `vmlab setup -Rebuild` installs a fresh one. Nothing from Windows is included in this repository.
 - **The VMs are not a malware sandbox.** They have internet access and a known password (`vmlab` / `vmlab`), but only this PC can reach them.
+- **Antivirus.** Some antivirus programs distrust scripts that control Windows. If yours removes a file from this folder, look at the file, then restore it and allow it.
+- **Frozen VM.** `vmlab restart myvm` turns it off and on if Windows doesn't answer.
 - **Where things are.** VMs live in `%LOCALAPPDATA%\vmlab`. Pick another folder with `vmlab setup -Data D:\vmlab`.
 - **Uninstall.** Run `vmlab uninstall`.
 
